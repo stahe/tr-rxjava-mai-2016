@@ -1,0 +1,1175 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="RxJava'ya Giriş. Swing ve Android Ortamlarında Uygulama">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/tr-rxjava-mai-2016/ekler.html">
+      
+      
+        <link rel="prev" href="rxjava-android-ortaminda.html">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>10. Ekler - RxJava'ya Giriş. Swing ve Android Ortamlarında Uygulama</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "RxJava'ya Giriş. Swing ve Android Ortamlarında Uygulama";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#10-ekler" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="RxJava&#39;ya Giriş. Swing ve Android Ortamlarında Uygulama" class="md-header__button md-logo" aria-label="RxJava'ya Giriş. Swing ve Android Ortamlarında Uygulama" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RxJava'ya Giriş. Swing ve Android Ortamlarında Uygulama
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              10. Ekler
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Karanlık moda geç"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Karanlık moda geç" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Aydınlık moda geç"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Aydınlık moda geç" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/tr-rxjava-mai-2016" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="RxJava&#39;ya Giriş. Swing ve Android Ortamlarında Uygulama" class="md-nav__button md-logo" aria-label="RxJava'ya Giriş. Swing ve Android Ortamlarında Uygulama" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RxJava'ya Giriş. Swing ve Android Ortamlarında Uygulama
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/tr-rxjava-mai-2016" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hoş geldiniz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="giris.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Giriş
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="bir-giris-ornegi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Bir giriş örneği
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="jenerik-sinif-ve-yontem-imzalari.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Jenerik sınıf ve yöntem imzaları
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="java-8deki-lambda-fonksiyonlari.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Java 8'deki lambda fonksiyonları
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="java-8deki-streamt-turu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Java 8'deki Stream<T> türü
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rxjava-kutuphanesinin-islevsel-arayuzleri.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. RxJava kütüphanesinin işlevsel arayüzleri
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rxjava-kutuphanesi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. RxJava kütüphanesi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="swing-ortaminda-rxjava.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Swing ortamında RxJava
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rxjava-android-ortaminda.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. RxJava, Android ortamında
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Ekler
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="ekler.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Ekler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#101-jdk-kurulumu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1. JDK Kurulumu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#102-sdk-android-yoneticisinin-kurulumu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2. SDK Android Yöneticisi&#x27;nin kurulumu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#103-genymotion-emulator-yoneticisinin-kurulumu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.3. Genymotion emülatör yöneticisinin kurulumu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#104-ide-intellijidea-community-editionn-kurulumu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.4. IDE IntellijIDEA Community Edition&#x27;ın kurulumu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#105-orneklerin-kullanm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.5. Örneklerin kullanımı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#106-javada-json-yonetimi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.6. Java&#x27;da jSON yönetimi
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading104222374082361" name="refheading104222374082361" class="odt-bookmark-anchor"></span></p>
+<h1 id="10-ekler">10. <span style="color: #365f91">Ekler</span></h1>
+<p><span style="color: #000000"><span id="refheading18054265679331" name="refheading18054265679331" class="odt-bookmark-anchor"></span>Bu belgede kullanılan araçların Windows 7 ile 10 arasında çalışan bilgisayarlara nasıl kurulacağını burada anlatıyoruz. Okuyucu, kendi ortamına göre gerekli ayarlamaları yapmalıdır.</span></p>
+<p><span id="refheading104224374082361" name="refheading104224374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="101-jdk-kurulumu">10.1. <span style="color: #4f81bd">JDK Kurulumu</span></h2>
+<p><span id="refheading1633352067866943" name="refheading1633352067866943" class="odt-bookmark-anchor"></span>URL&#x27;te (Nisan 2016), en güncel [http://www.oracle.com/technetwork/java/javase/downloads/index.html] ve JDK bulunabilir. Bundan sonra, JDK&#x27;in kurulum klasörüne &lt;jdk-install&gt; adı verilecektir.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002430000019EB3E42FAD.png" width="405" height="290" style="display:inline-block; margin:4px;width:10.719cm;height:7.669cm;" class="odt-zoomable" data-zoom-src="images/10000000000002430000019EB3E42FAD.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p><span id="refheading50088265479848" name="refheading50088265479848" class="odt-bookmark-anchor"></span></p>
+<h2 id="102-sdk-android-yoneticisinin-kurulumu">10.2. <span style="color: #4f81bd">SDK Android Yöneticisi&#x27;nin kurulumu</span></h2>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000014F00000080F2CEF0B6.png" width="234" height="90" style="display:inline-block; margin:4px;width:6.2cm;height:2.371cm;" class="odt-zoomable" data-zoom-src="images/100000000000014F00000080F2CEF0B6.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>[1]&#x27;te, neden Android için SDK&#x27;e ihtiyaç duyulur;
+  </li>
+</ul>
+
+<p>Android SDK Yöneticisi, [https://developer.android.com/studio/index.html#downloads] adresinde bulunabilir (Mayıs 2016).</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001880000011D725BDAAD.png" width="274" height="200" style="display:inline-block; margin:4px;width:7.26cm;height:5.279cm;" class="odt-zoomable" data-zoom-src="images/10000000000001880000011D725BDAAD.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>SDK Manager&#x27;ı kurun. Kurulum dizinini bundan sonra<span id="sdk-manager-install" name="sdk-manager-install" class="odt-bookmark-anchor"></span> &lt;sdk-manager-install&gt; olarak not edeceğiz. Programı başlatın.</p>
+<p><span style="color: #000000">Proje şu şekilde yapılandırılmıştır (bkz. paragraf</span><a href="rxjava-android-ortaminda.html#refheading667071561570101"><u><span style="color: #0563c1"> 9.3.2</span></u></a><span style="color: #000000">):</span></p>
+<ul>
+  <li><span style="color: #000000">SDK API 23 [2];</span>
+  </li>
+  <li><span style="color: #000000">SDK Build-tools 23.0.3 [3];</span>
+  </li>
+  <li><span style="color: #000000">SDK Tool 25.1.3 [4]</span>
+  </li>
+</ul>
+
+<p>Bu öğeleri indirdiğinizden emin olun.</p>
+<p><span id="refheading138135495672820" name="refheading138135495672820" class="odt-bookmark-anchor"></span></p>
+<h2 id="103-genymotion-emulator-yoneticisinin-kurulumu">10.3. <span style="color: #4f81bd">Genymotion emülatör yöneticisinin kurulumu</span></h2>
+<p>Android&#x27;in SDK sürümüyle birlikte gelen emülatörler yavaştır ve bu da onları kullanmayı caydırıcı hale getirir. [Genymotion] şirketi, yüksek performanslı bir emülatör sunmaktadır. Bu emülatör, URL [https://cloud.genymotion.com/page/launchpad/download/] (Mayıs 2016) sürümünde mevcuttur.</p>
+<p>Kişisel kullanım sürümünü edinmek için kayıt olmanız gerekecektir. VirtualBox sanal makinesi ile birlikte [Genymotion] ürününü indirin:</p>
+<p><img src="images/10000000000001BF0000013FB3663995.png" width="313" height="223" style="width:8.28cm;height:5.911cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001BF0000013FB3663995.png" /></p>
+<p>Bundan sonra [Genymotion] kurulum klasörüne &lt;genymotion-install&gt; adını vereceğiz. [Genymotion] dosyasını çalıştırın. Ardından bir tablet görüntüsünü indirin:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001B500000104CE528C5B.png" width="306" height="182" style="display:inline-block; margin:4px;width:8.089cm;height:4.821cm;" class="odt-zoomable" data-zoom-src="images/10000000000001B500000104CE528C5B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>[1]&#x27;te, [2]&#x27;te açıklanan sanal terminali ekleyin;
+  </li>
+</ul>
+
+<p><span id="refheading138132495672820" name="refheading138132495672820" class="odt-bookmark-anchor"></span></p>
+<h2 id="104-ide-intellijidea-community-editionn-kurulumu">10.4. <span style="color: #4f81bd">IDE IntellijIDEA Community Edition&#x27;ın kurulumu</span></h2>
+<p>IDE [ Intellij IDEA Community Edition], URL [https://www.jetbrains.com/idea/#chooseYourEdition]&#x27;te mevcuttur:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000391000002B32F9A7070.png" width="365" height="276" style="display:inline-block; margin:4px;width:9.661cm;height:7.31cm;" class="odt-zoomable" data-zoom-src="images/1000000000000391000002B32F9A7070.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>IDE&#x27;i kurun ve çalıştırın.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001FC000001E03B04FCD3.png" width="305" height="289" style="display:inline-block; margin:4px;width:8.059cm;height:7.646cm;" class="odt-zoomable" data-zoom-src="images/10000000000001FC000001E03B04FCD3.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001F2000002719D7851B8.png" width="299" height="375" style="display:inline-block; margin:4px;width:7.9cm;height:9.92cm;" class="odt-zoomable" data-zoom-src="images/10000000000001F2000002719D7851B8.png" /></td></tr></table>
+
+<ul>
+  <li>[1-2]&#x27;te eklentileri yapılandırın;
+  </li>
+  <li>[3-4]&#x27;te, IDE&#x27;e [Genymotion] eklentisini ekleyin;
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001E6000001DE88CB8126.png" width="291" height="289" style="display:inline-block; margin:4px;width:7.71cm;height:7.646cm;" class="odt-zoomable" data-zoom-src="images/10000000000001E6000001DE88CB8126.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>[6-7]&#x27;te, IDE&#x27;i yapılandırın;
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000D7000001157B6D9797.png" width="150" height="194" style="display:inline-block; margin:4px;width:3.979cm;height:5.129cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D7000001157B6D9797.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000013600000071D579D241.png" width="217" height="79" style="display:inline-block; margin:4px;width:5.74cm;height:2.09cm;" class="odt-zoomable" data-zoom-src="images/100000000000013600000071D579D241.png" /></td></tr></table>
+
+<ul>
+  <li>[8-9] olarak değiştirin, [Genymotion] emülatör yöneticisinin kurulum klasörünü belirtin;
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000013D000000CACE5205EE.png" width="222" height="141" style="display:inline-block; margin:4px;width:5.87cm;height:3.739cm;" class="odt-zoomable" data-zoom-src="images/100000000000013D000000CACE5205EE.png" /></td></tr></table>
+
+<ul>
+  <li>[12-13]&#x27;te, projelerin varsayılan türleri yapılandırılır;
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000115000000AD92A77510.png" width="194" height="121" style="display:inline-block; margin:4px;width:5.129cm;height:3.2cm;" class="odt-zoomable" data-zoom-src="images/1000000000000115000000AD92A77510.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000D20000008BA89FEB70.png" width="147" height="97" style="display:inline-block; margin:4px;width:3.889cm;height:2.57cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D20000008BA89FEB70.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000238000001303324756B.png" width="398" height="213" style="display:inline-block; margin:4px;width:10.52cm;height:5.63cm;" class="odt-zoomable" data-zoom-src="images/1000000000000238000001303324756B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>[14-16]&#x27;te, JDK yapılandırılır;
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000A3000000939C182A43.png" width="114" height="103" style="display:inline-block; margin:4px;width:3.02cm;height:2.72cm;" class="odt-zoomable" data-zoom-src="images/10000000000000A3000000939C182A43.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000D80000009CA397EF1D.png" width="151" height="109" style="display:inline-block; margin:4px;width:4.001cm;height:2.889cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D80000009CA397EF1D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000003250000010B8DED9BA4.png" width="483" height="160" style="display:inline-block; margin:4px;width:12.779cm;height:4.24cm;" class="odt-zoomable" data-zoom-src="images/10000000000003250000010B8DED9BA4.png" /></td></tr></table>
+
+<ul>
+  <li>[17-20]&#x27;e, Android&#x27;in SDK&#x27;i yapılandırılır;
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000021E000000D404F7251D.png" width="325" height="127" style="display:inline-block; margin:4px;width:8.601cm;height:3.371cm;" class="odt-zoomable" data-zoom-src="images/100000000000021E000000D404F7251D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>[21-22]&#x27;te, projeler için varsayılan olarak JDK belirtilir;
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000144000000A47565E0A8.png" width="227" height="115" style="display:inline-block; margin:4px;width:6.001cm;height:3.039cm;" class="odt-zoomable" data-zoom-src="images/1000000000000144000000A47565E0A8.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000023B000001641C97E681.png" width="390" height="243" style="display:inline-block; margin:4px;width:10.312cm;height:6.428cm;" class="odt-zoomable" data-zoom-src="images/100000000000023B000001641C97E681.png" /></td></tr></table>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000000D30000006E513644D6.png" width="148" height="77" style="display:inline-block; margin:4px;width:3.911cm;height:2.041cm;" class="odt-zoomable" data-zoom-src="images/10000000000000D30000006E513644D6.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>[23-27]&#x27;te, varsayılan olarak İngilizce dilinde etkin olan yazım denetimi devre dışı bırakılır;
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000010E000000B2B47FDFFA.png" width="189" height="125" style="display:inline-block; margin:4px;width:5.001cm;height:3.3cm;" class="odt-zoomable" data-zoom-src="images/100000000000010E000000B2B47FDFFA.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000028B0000023C86DF729B.png" width="413" height="363" style="display:inline-block; margin:4px;width:10.938cm;height:9.61cm;" class="odt-zoomable" data-zoom-src="images/100000000000028B0000023C86DF729B.png" /></td></tr></table>
+
+<ul>
+  <li>[28-32]&#x27;te, istediğiniz klavye kısayolu türünü seçin. Intellij&#x27;in varsayılan ayarını koruyabilir veya daha alışkın olduğunuz başka bir IDE&#x27;teki ayarı seçebilirsiniz;
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000030D000001C8EA507DA5.png" width="547" height="319" style="display:inline-block; margin:4px;width:14.46cm;height:8.44cm;" class="odt-zoomable" data-zoom-src="images/100000000000030D000001C8EA507DA5.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>[33-35]&#x27;te, IDE&#x27;i birden fazla projeye göre yapılandırın. Aynı pencerede veya farklı pencerelerde birden fazla projeyi yönetebilir;
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002DF00000205A102A850.png" width="514" height="362" style="display:inline-block; margin:4px;width:13.61cm;height:9.571cm;" class="odt-zoomable" data-zoom-src="images/10000000000002DF00000205A102A850.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>[36-37]&#x27;te, varsayılan olarak satırları numaralandırın. Bu, bir istisna oluşturan satırı hızlı bir şekilde bulmanızı sağlar;
+  </li>
+</ul>
+
+<p><span id="refheading138137495672820" name="refheading138137495672820" class="odt-bookmark-anchor"></span></p>
+<h2 id="105-orneklerin-kullanm">10.5. <span style="color: #4f81bd">Örneklerin kullanımı</span></h2>
+<p><span id="refheading90386104415204" name="refheading90386104415204" class="odt-bookmark-anchor"></span>Örnek projeler IntellijIDEA, |ICI| adresinde mevcuttur.<a href="giris.html#refheading104078374082361"><u><span style="color: #0563c1"> 1.3 numaralı</span></u></a> paragrafta bunların nasıl açılacağı açıklanmaktadır.</p>
+<p><span id="refheading191922103626402" name="refheading191922103626402" class="odt-bookmark-anchor"></span>
+<span id="json" name="json" class="odt-bookmark-anchor"></span></p>
+<h2 id="106-javada-json-yonetimi">10.6. <span style="color: #4f81bd"><strong>Java&#x27;da jSON</strong> <strong>yönetimi</strong></span></h2>
+<p>Geliştiriciye şeffaf bir şekilde, [Spring MVC] çerçeve, JSON [Jackson] kütüphanesini kullanır. JSON (JavaScript Nesne Notasyonu) ne olduğunu açıklamak için, burada nesneleri JSON formatında serileştiren ve bunun tersini yaparak üretilen JSON dizelerini deserileştirip başlangıçtaki nesneleri yeniden oluşturan bir program sunuyoruz.</p>
+<p>&#x27;Jackson&#x27; kütüphanesi, bir nesnenin</p>
+<ul>
+  <li>bir nesnenin JSON dizesini: <i>new ObjectMapper().writeValueAsString(object)</i>;
+  </li>
+  <li>bir JSON dizesinden bir nesne oluşturmak: <i>new ObjectMapper().readValue(jsonString, Object.class)</i>.
+  </li>
+</ul>
+
+<p>Her iki yöntem de bir <em>IOException&#x27;i</em> başlatabilir. İşte bir örnek.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000010200000164F2BA886D.png" width="181" height="249" style="display:inline-block; margin:4px;width:4.78cm;height:6.59cm;" class="odt-zoomable" data-zoom-src="images/100000000000010200000164F2BA886D.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Yukarıdaki proje, aşağıdaki [pom.xml] dosyasını içeren bir Maven projesidir;</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-xml">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;?</span><span style="color:#3f7f7f">xml</span> <span style="color:#7f007f">version</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;1.0&quot;</span> <span style="color:#7f007f">encoding</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;UTF-8&quot;</span><span style="color:#008080">?&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">project</span> <span style="color:#7f007f">xmlns</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">         <span style="color:#7f007f">xmlns:xsi</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">         <span style="color:#7f007f">xsi:schemaLocation</span><span style="color:#000000">=</span><span style="font-style:italic;color:#2a00ff">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">modelVersion</span><span style="color:#008080">&gt;</span><span style="color:#000000">4.0.0</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">modelVersion</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">istia.st</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">json</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">1.0-SNAPSHOT</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span><span style="color:#000000">com.fasterxml.jackson.core</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">groupId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span><span style="color:#000000">jackson-databind</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">artifactId</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="color:#008080">&lt;</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span><span style="color:#000000">2.3.3</span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">version</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependency</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">dependencies</span><span style="color:#008080">&gt;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#008080">&lt;/</span><span style="color:#3f7f7f">project</span><span style="color:#008080">&gt;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li>12-16. satırlar: &#x27;Jackson&#x27; kütüphanesini yükleyen bağımlılık;
+  </li>
+</ul>
+
+<p>[Personne] sınıfı şu şekildedir:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> istia.st.json;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Personne {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// veriler</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String nom;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String prenom;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> age;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// oluşturucular</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> Personne() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> Personne(String nom, String prénom, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> âge) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.nom = nom;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.prenom = prénom;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.age = âge;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// imza</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> String toString() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> String.format(</span><span style="color:#2a00ff">&quot;Personne[%s, %s, %d]&quot;</span><span style="color:#000000">, nom, prenom, age);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// alıcı ve ayarlayıcılar</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>[Main] sınıfı şöyledir:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">package</span><span style="color:#000000"> istia.st.json;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> com.fasterxml.jackson.databind.ObjectMapper;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.io.IOException;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.HashMap;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">import</span><span style="color:#000000"> java.util.Map;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> Main {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// serileştirme / ters serileştirme aracı</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> ObjectMapper mapper = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> ObjectMapper();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">static</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> main(String[] args) </span><span style="font-weight:bold;color:#7f0055">throws</span><span style="color:#000000"> IOException {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// kişi oluşturma</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    Personne paul = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> Personne(</span><span style="color:#2a00ff">&quot;Denis&quot;</span><span style="color:#000000">, </span><span style="color:#2a00ff">&quot;Paul&quot;</span><span style="color:#000000">, 40);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// JSON görüntüleme</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    String json = mapper.writeValueAsString(paul);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    System.out.println(</span><span style="color:#2a00ff">&quot;Json=&quot;</span><span style="color:#000000"> + json);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// JSON&#x27;dan Kişi nesnesi oluşturma</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    Personne p = mapper.readValue(json, Personne.</span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// Kişi görüntüleme</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    System.out.println(</span><span style="color:#2a00ff">&quot;Personne=&quot;</span><span style="color:#000000"> + p);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// bir dizi</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    Personne virginie = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> Personne(</span><span style="color:#2a00ff">&quot;Radot&quot;</span><span style="color:#000000">, </span><span style="color:#2a00ff">&quot;Virginie&quot;</span><span style="color:#000000">, 20);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    Personne[] personnes = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> Personne[]{paul, virginie};</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// JSON görüntüleme</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    json = mapper.writeValueAsString(personnes);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    System.out.println(</span><span style="color:#2a00ff">&quot;Json personnes=&quot;</span><span style="color:#000000"> + json);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// sözlük</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    Map&lt;String, Personne&gt; hpersonnes = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> HashMap&lt;String, Personne&gt;();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    hpersonnes.put(</span><span style="color:#2a00ff">&quot;1&quot;</span><span style="color:#000000">, paul);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    hpersonnes.put(</span><span style="color:#2a00ff">&quot;2&quot;</span><span style="color:#000000">, virginie);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// JSON&#x27;un görüntülenmesi</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    json = mapper.writeValueAsString(hpersonnes);</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    System.out.println(</span><span style="color:#2a00ff">&quot;Json hpersonnes=&quot;</span><span style="color:#000000"> + json);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>Bu sınıfın çalıştırılması sonucunda ekranda şunlar görüntülenir:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>Json={&quot;nom&quot;:&quot;Denis&quot;,&quot;prenom&quot;:&quot;Paul&quot;,&quot;age&quot;:40}
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>Personne=Personne[Denis, Paul, 40]
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>Json personnes=[{&quot;nom&quot;:&quot;Denis&quot;,&quot;prenom&quot;:&quot;Paul&quot;,&quot;age&quot;:40},{&quot;nom&quot;:&quot;Radot&quot;,&quot;prenom&quot;:&quot;Virginie&quot;,&quot;age&quot;:20}]
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>Json hpersonnes={&quot;2&quot;:{&quot;nom&quot;:&quot;Radot&quot;,&quot;prenom&quot;:&quot;Virginie&quot;,&quot;age&quot;:20},&quot;1&quot;:{&quot;nom&quot;:&quot;Denis&quot;,&quot;prenom&quot;:&quot;Paul&quot;,&quot;age&quot;:40}}
+</code></pre></div></td></tr></table></div>
+<p>Örnekten çıkarılacak sonuçlar:</p>
+<ul>
+  <li>JSON / Object dönüşümleri için gerekli olan [ObjectMapper] nesnesi: 11. satır;
+  </li>
+  <li>[Personne] --&gt; JSON dönüşümü: 17. satır;
+  </li>
+  <li>JSON --&gt; [Personne] dönüşümü: 20. satır;
+  </li>
+  <li>her iki yöntem tarafından tetiklenen [IOException] istisnası: satır 13.
+  </li>
+</ul>
+
+<p><strong>İçindekiler</strong></p>
+<p><a href="giris.html#refheading261305838046689"><u><span style="color: #0563c1">1</span></u></a><u> <strong>Giriş    5</strong></u></p>
+<p><a href="giris.html#refheading1051242082896917"><u><span style="color: #0563c1">1.1Contexte</span></u></a>    <strong>5</strong></p>
+<p><a href="giris.html#refheading251519391218965"><u><span style="color: #0563c1">1.2Les</span></u></a> <strong>Kullanılan araçlar    6</strong></p>
+<p><a href="giris.html#refheading104078374082361"><u><span style="color: #0563c1">1.3Les</span></u></a> <strong>örnek kodları    6</strong></p>
+<p><u><strong>2Giriş örneği    9</strong></u></p>
+<p><a href="bir-giris-ornegi.html#refheading104080374082361"><u><span style="color: #0563c1">2.1L</span></u></a> <strong>örnek uygulama mimarisi    9</strong></p>
+<p><a href="bir-giris-ornegi.html#refheading104082374082361"><u><span style="color: #0563c1">2.</span></u></a><strong>2L&#x27;yürütülebilir dosyası    9</strong></p>
+<p><a href="bir-giris-ornegi.html#refheading31250117925167"><u><span style="color: #0563c1">2.</span></u></a><strong>3L&#x27;senkron arayüz    11</strong></p>
+<p><a href="bir-giris-ornegi.html#refheading36591510222748"><u><span style="color: #0563c1">2.</span></u></a><strong>4L&#x27;senkron çağrı    12</strong></p>
+<p><a href="bir-giris-ornegi.html#refheading104084374082361"><u><span style="color: #0563c1">2.5Tests</span></u></a> <strong>senkron çağrılar    13</strong></p>
+<p><a href="bir-giris-ornegi.html#refheading104086374082361"><u><span style="color: #0563c1">2.</span></u></a><strong>6L</strong><strong>&#x27;in asenkron arayüzü ve uygulaması    14</strong></p>
+<p><a href="bir-giris-ornegi.html#refheading36611510222748"><u><span style="color: #0563c1">2.</span></u></a><strong>7L&#x27;asenkron çağrı    16</strong></p>
+<p><a href="bir-giris-ornegi.html#refheading194761002124660"><u><span style="color: #0563c1">2.8Tests&#x27;de</span></u></a> <strong>asenkron çağrılar    19</strong></p>
+<p><a href="bir-giris-ornegi.html#refheading375671026374387"><u><span style="color: #0563c1">2.8.1avec</span></u></a> zamanlayıcı [Schedulers.io]    20</p>
+<p><a href="bir-giris-ornegi.html#refheading375691026374387"><u><span style="color: #0563c1">2.8.2avec</span></u></a> zamanlayıcı [Schedulers.computation]    20</p>
+<p><a href="bir-giris-ornegi.html#refheading375711026374387"><u><span style="color: #0563c1">2.8.3avec</span></u></a> zamanlayıcı [Schedulers.newThread]    21</p>
+<p><a href="bir-giris-ornegi.html#refheading375731026374387"><u><span style="color: #0563c1">2.8.4avec</span></u></a> zamanlayıcılar [Schedulers.trampoline, Schedulers.immediate]    22</p>
+<p><a href="bir-giris-ornegi.html#refheading104088374082361"><u><span style="color: #0563c1">2.9Cas</span></u></a> <strong>sınırlar    22</strong></p>
+<p><a href="bir-giris-ornegi.html#refheading104090374082361"><u><span style="color: #0563c1">2.10Conclusion</span></u></a>    <strong>24</strong></p>
+<p><u><strong>3Genel sınıf ve yöntem imzaları    27</strong></u></p>
+<p><u><strong>4Java 8&#x27;deki lambda işlevleri    32</strong></u></p>
+<p><a href="java-8deki-lambda-fonksiyonlari.html#refheading104092374082361"><u><span style="color: #0563c1">4.1Exemple-01</span></u></a> <strong>- İşlevsel arayüzler ve lambda işlevleri    32</strong></p>
+<p><a href="java-8deki-lambda-fonksiyonlari.html#refheading84562127124322"><u><span style="color: #0563c1">4.2Exemple-02</span></u></a> <strong>- Predicate&lt;T&gt; işlevsel arayüzü    34</strong></p>
+<p><a href="java-8deki-lambda-fonksiyonlari.html#refheading85472127124322"><u><span style="color: #0563c1">4.3Exemple-03</span></u></a> <strong>- Function&lt;T,R&gt; işlevsel arayüzü    37</strong></p>
+<p><a href="java-8deki-lambda-fonksiyonlari.html#refheading80382127124322"><u><span style="color: #0563c1">4.4Exemple-04</span></u></a> <strong>- Consumer&lt;T&gt; işlevsel arayüzü    38</strong></p>
+<p><a href="java-8deki-lambda-fonksiyonlari.html#refheading104094374082361"><u><span style="color: #0563c1">4.5Exemple-05</span></u></a> <strong>- BiConsumer&lt;T,U&gt; işlevsel arayüzü    40</strong></p>
+<p><a href="java-8deki-lambda-fonksiyonlari.html#refheading104096374082361"><u><span style="color: #0563c1">4.6Exemple-06</span></u></a> <strong>- BiFunction&lt;T,U,R&gt; işlevsel arayüzü    41</strong></p>
+<p><a href="java-8deki-lambda-fonksiyonlari.html#refheading104098374082361"><u><span style="color: #0563c1">4.7Exemple-07</span></u></a> <strong>- Supplier&lt;T&gt; işlevsel arayüzü    43</strong></p>
+<p><u><strong>5Java 8’deki Stream&lt;T&gt; türü    45</strong></u></p>
+<p><a href="java-8deki-streamt-turu.html#refheading104100374082361"><u><span style="color: #0563c1">5.1Exemple-01</span></u></a> <strong>- Stream sınıfı    45</strong></p>
+<p><a href="java-8deki-streamt-turu.html#refheading104102374082361"><u><span style="color: #0563c1">5.2Exemple-02</span></u></a> <strong>- Bir Stream&#x27;deki öğelerin paralel işlenmesi    47</strong></p>
+<p><a href="java-8deki-streamt-turu.html#refheading129501128277407"><u><span style="color: #0563c1">5.3Exemple-03</span></u></a> <strong>- Bir Stream&#x27;in öğelerinin paralel işlenmesi    48</strong></p>
+<p><a href="java-8deki-streamt-turu.html#refheading249741002124660"><u><span style="color: #0563c1">5.4Exemple-04</span></u></a> <strong>- Bir akışı filtreleme    50</strong></p>
+<p><a href="java-8deki-streamt-turu.html#refheading137031128277407"><u><span style="color: #0563c1">5.5Exemple-05</span></u></a> <strong>- Bir Stream&lt;T1&gt;&#x27;den bir Stream&lt;T2&gt; oluşturma    52</strong></p>
+<p><a href="java-8deki-streamt-turu.html#refheading104104374082361"><u><span style="color: #0563c1">5.6Exemple-06</span></u></a> <strong>- Stream&lt;T&gt; sınıfının diğer yöntemleri    53</strong></p>
+<p><a href="java-8deki-streamt-turu.html#refheading104106374082361"><u><span style="color: #0563c1">5.6.</span></u></a>1[findFirst]    54</p>
+<p><a href="java-8deki-streamt-turu.html#refheading104108374082361"><u><span style="color: #0563c1">5.6.</span></u></a>2[findAny]    55</p>
+<p><a href="java-8deki-streamt-turu.html#refheading132631128277407"><u><span style="color: #0563c1">5.6.</span></u></a>3[skip]    56</p>
+<p><a href="java-8deki-streamt-turu.html#refheading104110374082361"><u><span style="color: #0563c1">5.6.</span></u></a>4[limit]    58</p>
+<p><a href="java-8deki-streamt-turu.html#refheading104112374082361"><u><span style="color: #0563c1">5.6.</span></u></a>5[count]    59</p>
+<p><a href="java-8deki-streamt-turu.html#refheading129531128277407"><u><span style="color: #0563c1">5.6.</span></u></a>6[max, min]    60</p>
+<p><a href="java-8deki-streamt-turu.html#refheading104114374082361"><u><span style="color: #0563c1">5.6.</span></u></a>7[reduce]    63</p>
+<p><a href="java-8deki-streamt-turu.html#refheading104116374082361"><u><span style="color: #0563c1">5.6.</span></u></a>8[sorted]    63</p>
+<p><a href="java-8deki-streamt-turu.html#refheading104118374082361"><u><span style="color: #0563c1">5.6.</span></u></a>9[anyMatch, noneMatch, allMatch]    65</p>
+<p><a href="java-8deki-streamt-turu.html#refheading104120374082361"><u><span style="color: #0563c1">5.6.</span></u></a>10[collect(Collectors.groupingBy)]    65</p>
+<p><a href="java-8deki-streamt-turu.html#refheading104122374082361"><u><span style="color: #0563c1">5.6.</span></u></a>11[distinct]    67</p>
+<p><a href="java-8deki-streamt-turu.html#refheading249811002124660"><u><span style="color: #0563c1">5.6.</span></u></a>12[flatMap]    68</p>
+<p><a href="java-8deki-streamt-turu.html#refheading104124374082361"><u><span style="color: #0563c1">5.6.13</span></u></a> asal sayı akış yöntemleri    71</p>
+<p><u><strong>6RxJava kütüphanesinin işlevsel arayüzleri    72</strong></u></p>
+<p><a href="rxjava-kutuphanesinin-islevsel-arayuzleri.html#refheading174751349222571"><u><span style="color: #0563c1">6.1Exemple-01</span></u></a><strong>: [Action0] işlevsel arayüzü    72</strong></p>
+<p><a href="rxjava-kutuphanesinin-islevsel-arayuzleri.html#refheading174701349222571"><u><span style="color: #0563c1">6.2Exemple-02</span></u></a><strong>, 03: [Actioni] işlevsel arayüzü    73</strong></p>
+<p><a href="rxjava-kutuphanesinin-islevsel-arayuzleri.html#refheading104126374082361"><u><span style="color: #0563c1">6.3Exemple-04</span></u></a><strong>, 05: [Funci] işlevsel arayüzü    74</strong></p>
+<p><u><strong>7RxJava kütüphanesi    77</strong></u></p>
+<p><a href="rxjava-kutuphanesi.html#refheading6049528728908"><u><span style="color: #0563c1">7.</span></u></a><strong>1 Gözlemlenebilirler oluşturma ve bunlara abone olma    77</strong></p>
+<p><a href="rxjava-kutuphanesi.html#refheading104128374082361"><u><span style="color: #0563c1">7.1.1Exemple-01</span></u></a>: [Observable.from] yöntemi    77</p>
+<p><a href="rxjava-kutuphanesi.html#refheading177351349222571"><u><span style="color: #0563c1">7.1.2Exemple-03</span></u></a>: Observer sınıfı    82</p>
+<p><a href="rxjava-kutuphanesi.html#refheading201711002124660"><u><span style="color: #0563c1">7.1.3Exemple-04</span></u></a>: [Observable.create] yöntemi    84</p>
+<p><a href="rxjava-kutuphanesi.html#refheading104130374082361"><u><span style="color: #0563c1">7.1.4Exemple-05</span></u></a>: [Exemple-04]&#x27;in yeniden yapılandırılması    86</p>
+<p><a href="rxjava-kutuphanesi.html#refheading6049728728908"><u><span style="color: #0563c1">7.2Thread</span></u></a><strong>: Yürütme, gözlem iş parçacığı    88</strong></p>
+<p><a href="rxjava-kutuphanesi.html#refheading104132374082361"><u><span style="color: #0563c1">7.2.1Exemple-06</span></u></a>: [main] dışındaki bir iş parçacığında gözlemlenebilir ve gözlemci    88</p>
+<p><a href="rxjava-kutuphanesi.html#refheading104134374082361"><u><span style="color: #0563c1">7.2.2Exemple-07</span></u></a>: iki farklı iş parçacığında gözlemlenebilir ve gözlemci    90</p>
+<p><a href="rxjava-kutuphanesi.html#refheading6049928728908"><u><span style="color: #0563c1">7.3Observables</span></u></a> <strong>ön tanımlı    92</strong></p>
+<p><a href="rxjava-kutuphanesi.html#refheading2084771760159442"><u><span style="color: #0563c1">7.3.1Exemple-08</span></u></a>: [Observable.range] yöntemi     92</p>
+<p><a href="rxjava-kutuphanesi.html#refheading104136374082361"><u><span style="color: #0563c1">7.3.2Exemple-09</span></u></a>: Observable.[interval, take, doNext] yöntemleri     96</p>
+<p>7.3.3Exemples-10/12: Observable.[error, empty, never] yöntemleri    98</p>
+<p><a href="rxjava-kutuphanesi.html#refheading6050128728908"><u><span style="color: #0563c1">7.4Multi-threading</span></u></a>    <strong>102</strong></p>
+<p><a href="rxjava-kutuphanesi.html#refheading104140374082361"><u><span style="color: #0563c1">7.4.1Exemple-13</span></u></a>: eylem iş parçacığı, gözlem iş parçacığı    103</p>
+<p><a href="rxjava-kutuphanesi.html#refheading6050328728908"><u><span style="color: #0563c1">7.5Combinaisons</span></u></a><strong>, birden fazla gözlemlenebilir değişken    106</strong></p>
+<p><a href="rxjava-kutuphanesi.html#refheading104142374082361"><u><span style="color: #0563c1">7.5.1Exemple-14</span></u></a>: [Observable.merge] ile iki gözlemleneni birleştirme    106</p>
+<p><a href="rxjava-kutuphanesi.html#refheading104144374082361"><u><span style="color: #0563c1">7.5.2Exemple-15</span></u></a>: iki gözlemleneni [Observable.concat] ile birleştirme    108</p>
+<p><a href="rxjava-kutuphanesi.html#refheading104146374082361"><u><span style="color: #0563c1">7.5.3Exemple-16</span></u></a>: iki gözlemleneni [Observable.zip] ile birleştirmek    109</p>
+<p><a href="rxjava-kutuphanesi.html#refheading104148374082361"><u><span style="color: #0563c1">7.5.4Exemple-17</span></u></a>: iki gözlemleneni [Observable.combineLatest] ile birleştirmek    111</p>
+<p><a href="rxjava-kutuphanesi.html#refheading104150374082361"><u><span style="color: #0563c1">7.5.5Exemple-18</span></u></a>: iki gözlemleneni [Observable.amb] ile birleştirmek    113</p>
+<p><a href="rxjava-kutuphanesi.html#refheading6050528728908"><u><span style="color: #0563c1">7.</span></u></a><strong>6 Bir gözlemlenebilirin işleme zinciri    114</strong></p>
+<p><a href="rxjava-kutuphanesi.html#refheading104152374082361"><u><span style="color: #0563c1">7.6.1Exemple-19</span></u></a>: Bir gözlemleneni [Observable.map] ile dönüştürme    114</p>
+<p><a href="rxjava-kutuphanesi.html#refheading104154374082361"><u><span style="color: #0563c1">7.6.2Exemple-20</span></u></a>: [Observable.filter] ile bir gözlemleneni filtreleme    116</p>
+<p><a href="rxjava-kutuphanesi.html#refheading104156374082361"><u><span style="color: #0563c1">7.6.3Exemple-21</span></u></a>: [Observable.flapMap] ile bir gözlemlenebiliri dönüştürme    117</p>
+<p><a href="rxjava-kutuphanesi.html#refheading104158374082361"><u><span style="color: #0563c1">7.6.4Exemples-22</span></u></a>: [Observable] sınıfının diğer yöntemleri    123</p>
+<p><a href="rxjava-kutuphanesi.html#refheading6050728728908"><u><span style="color: #0563c1">7.7Les</span></u></a> <strong>zamanlayıcılar    127</strong></p>
+<p><a href="rxjava-kutuphanesi.html#refheading104160374082361"><u><span style="color: #0563c1">7.7.1Exemple-23</span></u></a>: [Schedulers.computation] zamanlayıcısı    127</p>
+<p><a href="rxjava-kutuphanesi.html#refheading104162374082361"><u><span style="color: #0563c1">7.7.2Exemple-24</span></u></a>: [Schedulers.io] zamanlayıcı    128</p>
+<p><a href="rxjava-kutuphanesi.html#refheading104164374082361"><u><span style="color: #0563c1">7.7.3Exemple-25</span></u></a>: [Schedulers.newThread] zamanlayıcısı    129</p>
+<p><a href="rxjava-kutuphanesi.html#refheading104166374082361"><u><span style="color: #0563c1">7.7.4Exemple-26</span></u></a>: [Schedulers.immediate, Schedulers.trampoline] zamanlayıcıları    130</p>
+<p><a href="rxjava-kutuphanesi.html#refheading104168374082361"><u><span style="color: #0563c1">7.8Conclusion</span></u></a>    <strong>133</strong></p>
+<p><u><strong>Swing ortamında 8RxJava    134</strong></u></p>
+<p><a href="swing-ortaminda-rxjava.html#refheading104170374082361"><u><span style="color: #0563c1">8.1Introduction</span></u></a>    <strong>134</strong></p>
+<p><a href="swing-ortaminda-rxjava.html#refheading104172374082361"><u><span style="color: #0563c1">8.2La</span></u></a> <strong>kod yapısı    135</strong></p>
+<p><a href="swing-ortaminda-rxjava.html#refheading104174374082361"><u><span style="color: #0563c1">8.3</span></u></a> <strong>Projenin Yürütülmesi    136</strong></p>
+<p><a href="swing-ortaminda-rxjava.html#refheading850591760159442"><u><span style="color: #0563c1">8.4Le</span></u></a> <strong>senkron hizmet    136</strong></p>
+<p><a href="swing-ortaminda-rxjava.html#refheading104176374082361"><u><span style="color: #0563c1">8.5Le</span></u></a> <strong>asenkron hizmet    139</strong></p>
+<p><a href="swing-ortaminda-rxjava.html#refheading104178374082361"><u><span style="color: #0563c1">8.6L</span></u></a> <strong>&#x27;grafik kullanıcı arayüzü&#x27;    141</strong></p>
+<p><a href="swing-ortaminda-rxjava.html#refheading104180374082361"><u><span style="color: #0563c1">8.7Instanciation</span></u></a> <strong>grafik kullanıcı arayüzü    143</strong></p>
+<p><a href="swing-ortaminda-rxjava.html#refheading104182374082361"><u><span style="color: #0563c1">8.</span></u></a><strong>8 Senkron isteklerin yürütülmesi    144</strong></p>
+<p><a href="swing-ortaminda-rxjava.html#refheading104184374082361"><u><span style="color: #0563c1">8.</span></u></a><strong>9 Asenkron isteklerin yürütülmesi    145</strong></p>
+<p><u><strong>Android ortamında 9RxJava    149</strong></u></p>
+<p><a href="rxjava-android-ortaminda.html#refheading104186374082361"><u><span style="color: #0563c1">9.1Introduction</span></u></a>    <strong>149</strong></p>
+<p><a href="rxjava-android-ortaminda.html#refheading104188374082361"><u><span style="color: #0563c1">9.2Le</span></u></a> <strong>web hizmeti / jSON    149</strong></p>
+<p><a href="rxjava-android-ortaminda.html#refheading844681760159442"><u><span style="color: #0563c1">9.2.1Le</span></u></a> IntelliJ IDEA projesi    150</p>
+<p><a href="rxjava-android-ortaminda.html#refheading46172348836407"><u><span style="color: #0563c1">9.2.2Les</span></u></a> projenin Gradle bağımlılıkları    151</p>
+<p><a href="rxjava-android-ortaminda.html#refheading2086701855421712"><u><span style="color: #0563c1">9.2.3La</span></u></a> katmanı [métier]    153</p>
+<p><a href="rxjava-android-ortaminda.html#refheading2086761855421712"><u><span style="color: #0563c1">9.2.4Le</span></u></a> web hizmeti / JSON    156</p>
+<p><a href="rxjava-android-ortaminda.html#refheading46174348836407"><u><span style="color: #0563c1">9.2.5Configuration</span></u></a> Spring projesi    160</p>
+<p><a href="rxjava-android-ortaminda.html#refheading667051561570101"><u><span style="color: #0563c1">9.2.6</span></u></a> Web sunucusunun çalıştırılması    161</p>
+<p><a href="rxjava-android-ortaminda.html#refheading104190374082361"><u><span style="color: #0563c1">9.3Le</span></u></a> <strong>Android istemcisi    161</strong></p>
+<p><a href="rxjava-android-ortaminda.html#refheading104192374082361"><u><span style="color: #0563c1">9.3.1RxAndroid</span></u></a>    161</p>
+<p><a href="rxjava-android-ortaminda.html#refheading667071561570101"><u><span style="color: #0563c1">9.3.2Le</span></u></a> IntelliJ IDEA projesi    162</p>
+<p><a href="rxjava-android-ortaminda.html#refheading104194374082361"><u><span style="color: #0563c1">9.3.3</span></u></a> IntelliJ Idea projesinin çalıştırılması    164</p>
+<p><a href="rxjava-android-ortaminda.html#refheading104196374082361"><u><span style="color: #0563c1">9.3.4Les</span></u></a> projenin Gradle bağımlılıkları    166</p>
+<p><a href="rxjava-android-ortaminda.html#refheading2086601855421712"><u><span style="color: #0563c1">9.3.5Le</span></u></a> Android uygulama manifest dosyası    167</p>
+<p><a href="rxjava-android-ortaminda.html#refheading47942933855781"><u><span style="color: #0563c1">9.3.6La</span></u></a> katmanı [DAO]    168</p>
+<p><a href="rxjava-android-ortaminda.html#refheading47944933855781"><u><span style="color: #0563c1">9.3.6.</span></u></a>1L katmanının [IDao] arayüzü ([DAO] katmanından)    168</p>
+<p><a href="rxjava-android-ortaminda.html#refheading47948933855781"><u><span style="color: #0563c1">9.3.6.</span></u></a>2 [DAO] katmanının uygulaması    170</p>
+<p><a href="rxjava-android-ortaminda.html#refheading47952933855781"><u><span style="color: #0563c1">9.3.7Les</span></u></a> uygulama görünümleri    172</p>
+<p><a href="rxjava-android-ortaminda.html#refheading3315141760159442"><u><span style="color: #0563c1">9.3.7.1La</span></u></a> sınıfı [MyFragment]    174</p>
+<p><a href="rxjava-android-ortaminda.html#refheading3322451760159442"><u><span style="color: #0563c1">9.3.7.2Le</span></u></a> sorgunun [RequestFragment] parçası    176</p>
+<p><a href="rxjava-android-ortaminda.html#refheading104198374082361"><u><span style="color: #0563c1">9.3.7.3Le</span></u></a> yanıtın [ResponseFragment] parçası    177</p>
+<p><a href="rxjava-android-ortaminda.html#refheading104200374082361"><u><span style="color: #0563c1">9.3.7.4L</span></u></a> Android etkinliği [MainActivity]    178</p>
+<p><a href="rxjava-android-ortaminda.html#refheading104202374082361"><u><span style="color: #0563c1">9.3.7.5Le</span></u></a> parçası [RequestFragment]    185</p>
+<p><a href="rxjava-android-ortaminda.html#refheading104204374082361"><u><span style="color: #0563c1">9.3.7.6Le</span></u></a> parçası [ResponseFragment]    187</p>
+<p><a href="rxjava-android-ortaminda.html#refheading104206374082361"><u><span style="color: #0563c1">9.3.8Les</span></u></a> gözlemlenebilir örnekler    190</p>
+<p><a href="rxjava-android-ortaminda.html#refheading104208374082361"><u><span style="color: #0563c1">9.3.8.1Exemple-01</span></u></a>    190</p>
+<p><a href="rxjava-android-ortaminda.html#refheading104210374082361"><u><span style="color: #0563c1">9.3.8.2Exemple-02</span></u></a>    193</p>
+<p><a href="rxjava-android-ortaminda.html#refheading104212374082361"><u><span style="color: #0563c1">9.3.8.3Exemple-03</span></u></a>    195</p>
+<p><a href="rxjava-android-ortaminda.html#refheading104214374082361"><u><span style="color: #0563c1">9.3.8.4Exemple-04</span></u></a>    197</p>
+<p><a href="rxjava-android-ortaminda.html#refheading104216374082361"><u><span style="color: #0563c1">9.3.8.5Exemple-05</span></u></a>    198</p>
+<p><a href="rxjava-android-ortaminda.html#refheading104218374082361"><u><span style="color: #0563c1">9.3.8.6Pour</span></u></a> devam et    202</p>
+<p><a href="rxjava-android-ortaminda.html#refheading104220374082361"><u><span style="color: #0563c1">9.3.9Conclusion</span></u></a>    202</p>
+<p><u><strong>10Ekler    203</strong></u></p>
+<p><strong>10.1Installation&#x27;in JDK&#x27;ten    203</strong></p>
+<p><a href="#refheading50088265479848"><u><span style="color: #0563c1">10.2Installation</span></u></a> <strong>(SDK Android Yöneticisi)    203</strong></p>
+<p><strong>Genymotion Emülatör Yöneticisi&#x27;nden</strong> <a href="#refheading138135495672820"><u><span style="color: #0563c1">10.3Installation</span></u></a>    <strong>204</strong></p>
+<p><a href="#refheading138132495672820"><u><span style="color: #0563c1">10.4Installation</span></u></a><strong>, IDE ve IntellijIDEA Community Edition&#x27;dan    205</strong></p>
+<p><strong>Örneklerden</strong> <a href="#refheading138137495672820"><u><span style="color: #0563c1">10.5Utilisation</span></u></a>    <strong>210</strong></p>
+<p><a href="#refheading191922103626402"><u><span style="color: #0563c1">10.6Gestion</span></u></a><strong>, jSON&#x27;in Java sürümü    211</strong></p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        <strong>Serge Tahé</strong> tarafından yazılan bu kurs-eğitim kılavuzu, aşağıdaki koşullar altında kamuoyuna sunulmaktadır:
+        <em>Creative Commons Atıf – Ticari Olmayan Kullanım –
+        Aynı Şekilde Paylaş 3.0 Değiştirilemez</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

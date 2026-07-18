@@ -1,0 +1,1542 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="RxJava'ya Giriş. Swing ve Android Ortamlarında Uygulama">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/tr-rxjava-mai-2016/bir-giris-ornegi.html">
+      
+      
+        <link rel="prev" href="giris.html">
+      
+      
+        <link rel="next" href="jenerik-sinif-ve-yontem-imzalari.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>2. Bir giriş örneği - RxJava'ya Giriş. Swing ve Android Ortamlarında Uygulama</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "RxJava'ya Giriş. Swing ve Android Ortamlarında Uygulama";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2-bir-giris-ornegi" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="RxJava&#39;ya Giriş. Swing ve Android Ortamlarında Uygulama" class="md-header__button md-logo" aria-label="RxJava'ya Giriş. Swing ve Android Ortamlarında Uygulama" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RxJava'ya Giriş. Swing ve Android Ortamlarında Uygulama
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. Bir giriş örneği
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Karanlık moda geç"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Karanlık moda geç" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Aydınlık moda geç"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Aydınlık moda geç" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/tr-rxjava-mai-2016" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="RxJava&#39;ya Giriş. Swing ve Android Ortamlarında Uygulama" class="md-nav__button md-logo" aria-label="RxJava'ya Giriş. Swing ve Android Ortamlarında Uygulama" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RxJava'ya Giriş. Swing ve Android Ortamlarında Uygulama
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/tr-rxjava-mai-2016" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hoş geldiniz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="giris.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Giriş
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Bir giriş örneği
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="bir-giris-ornegi.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Bir giriş örneği
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-ornek-uygulamann-mimarisi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Örnek uygulamanın mimarisi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-lexecutable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. L&#x27;exécutable
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-senkron-arayuz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Senkron arayüz
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-senkron-cagr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Senkron çağrı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-senkron-cagrlarn-test-edilmesi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. Senkron çağrıların test edilmesi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-asenkron-arayuz-ve-uygulamas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6. Asenkron arayüz ve uygulaması
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-asenkron-cagr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7. Asenkron çağrı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-asenkron-cagrlarn-test-edilmesi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8. Asenkron çağrıların test edilmesi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.8. Asenkron çağrıların test edilmesi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#281-schedulersio-zamanlaycsyla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8.1. [Schedulers.io] zamanlayıcısıyla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#282-schedulerscomputation-zamanlaycsyla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8.2. [Schedulers.computation] zamanlayıcısıyla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#283-schedulersnewthread-zamanlaycsyla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8.3. [Schedulers.newThread] zamanlayıcısıyla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#284-schedulerstrampoline-schedulersimmediate-zamanlayclaryla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8.4. [Schedulers.trampoline, Schedulers.immediate] zamanlayıcılarıyla
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#29-snr-durumlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9. Sınır durumlar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#210-conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10. Conclusion
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="jenerik-sinif-ve-yontem-imzalari.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Jenerik sınıf ve yöntem imzaları
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="java-8deki-lambda-fonksiyonlari.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Java 8'deki lambda fonksiyonları
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="java-8deki-streamt-turu.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Java 8'deki Stream<T> türü
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rxjava-kutuphanesinin-islevsel-arayuzleri.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. RxJava kütüphanesinin işlevsel arayüzleri
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rxjava-kutuphanesi.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. RxJava kütüphanesi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="swing-ortaminda-rxjava.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Swing ortamında RxJava
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="rxjava-android-ortaminda.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. RxJava, Android ortamında
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ekler.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Ekler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="refheading51101774887325" name="refheading51101774887325" class="odt-bookmark-anchor"></span></p>
+<h1 id="2-bir-giris-ornegi">2. <span style="color: #365f91">Bir giriş örneği</span></h1>
+<p>RxJava ile ilk tanışmam, internette bulduğum dersler ve öğreticiler aracılığıyla oldu. Teoride alışık olmadığım ve anlamakta zorlandığım kavramlar kullanılıyor olmasının yanı sıra, en önemlisi bunun gerçek hayatta ne işe yarayacağını hiç anlayamıyordum. Bu nedenle, RxJava&#x27;in kullanımıyla kod yazımının gerçekten basitleştiği (umarım basit bir) örnekle başlayacağız ve buradan yola çıkarak bu kütüphanenin önemli unsurlarını belirlemeye çalışacağız.</p>
+<p><span style="color: #000000">RxJava kütüphanesi şu konsepte dayanır: T türündeki </span><strong>Observable&lt;T&gt;</strong> <span style="color: #000000">öğelerinden oluşan bir akış, bir veya daha fazla </span><strong>Subscriber&lt;T&gt;</strong> <span style="color: #000000">(abone, gözlemci, tüketici) tarafından gözlemlenir. RxJava kütüphanesi, </span><strong>Observable&lt;T&gt;</strong> <span style="color: #000000">akışının bir T1 iş parçacığında, gözlemcisi </span><strong>Subscriber&lt;T&gt;</strong><span style="color: #000000">&#x27;nin ise bir T2 iş parçacığında çalışmasına olanak tanır; böylece geliştiricininbu iş parçacıklarının yaşam döngüsünü yönetmekle veya iş parçacıkları arasında veri paylaşımı ve genel bir görevi yürütmek için iş parçacıklarının senkronizasyonu gibi doğal olarak zor sorunlarla uğraşmasına gerek kalmadan. Böylece asenkron programlamayı kolaylaştırır.</span></p>
+<p><span style="color: #000000">Bir </span><strong><span style="color: #000000">Observable&lt;T&gt; </span></strong><span style="color: #000000">akışı, T türündeki öğeleri üretir ve bu öğeler üretildikçe gözlemlenebilir hale gelir. Gözlemci ve gözlemlenebilir (konuşma dilinde Observable&lt;T&gt; türünü ifade etmek için kullanılır) aynı iş </span><span style="color: #000000">parçacığında bulunuyorsa, gözlemlenebilir, gözlemci i öğesini tükettiğinde ancak (i+1) öğesini üretebilir. Bu mimarinin faydalı olduğu durumlar çok azdır. Gözlemci ve gözlemlenebilir aynı iş parçacığında değilse, gözlemlenebilir ve gözlemcisi birbirinden bağımsız davranır: gözlemlenebilir kendi hızında üretir, gözlemci ise kendi hızında tüketir. Kütüphanenin önemi işte burada yatmaktadır. Şimdiye kadar hep tek bir gözlemciden bahsettik. Oysa gerçekte, bir gözlemlenebilirin istediği kadar gözlemcisi olabilir.</span></p>
+<p><span id="refheading104080374082361" name="refheading104080374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="21-ornek-uygulamann-mimarisi">2.1. <span style="color: #4f81bd">Örnek uygulamanın mimarisi</span></h2>
+<p>Örnek uygulamanın mimarisi şu şekildedir:</p>
+<p><img src="images/10000000000003680000015623D3D1A0.png" width="436" height="171" style="width:11.531cm;height:4.521cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
+<ul>
+  <li>[1]&#x27;te bir hizmet katmanı rastgele sayı listeleri sağlar. Bu katman, onu kullanan [swing] yöntemi ile aynı iş parçacığında çalıştırılır. Böylece sayıları senkron bir şekilde sağlar;
+  </li>
+  <li>[2]&#x27;te, RxJava ile uygulanan ince bir uyarlama katmanı, [swing] katmanına aynı hizmetin asenkron bir uygulamasını sunmayı sağlar: bu, onu kullanan [swing] yönteminden farklı bir iş parçacığında çalıştırılabilir;
+  </li>
+  <li>[4] çağrısı senkron iken, [5-6] çağrısı asenkron;
+  </li>
+</ul>
+
+<p>Burada göstermek istediğimiz şey, Rx kütüphanesinin <strong>senkron</strong> bir arayüzü <strong>asenkron</strong> bir arayüze kolayca dönüştürmeye olanak tanıdığıdır. Bu neden yararlıdır? Bir Swing arayüzündeki olaylar, genellikle <em>olay döngüsü (event loop)</em> olarak adlandırılan bir iş parçacığında işlenir. Olaylar bir kuyrukta beklemeye alınır ve sırayla işlenir. Ei+1 olayı, ancak önceki Ei olayı tamamen işlendiğinde işlenebilir. Bu nedenle, grafik arayüzün duyarlı kalması için bir olayın işlenmesinin mümkün olduğunca kısa sürmesi önemlidir. Bazen bir olayın işlenmesi çok zaman alabilir. Bu durum, söz konusu işlem ağ erişimlerini içeriyorsa geçerlidir. Kullanıcı için kabul edilemez bir şekilde grafik arayüzün donmasını istemiyorsak, bu ağ erişimlerinin <em>olay döngüsünden</em> ayrı iş parçacıklarında gerçekleştirilmesi ve böylece olay döngüsünün boşaltılması gerekir. Bu noktada, haklı olarak zor kabul edilen eşzamanlı programlama alanına gireriz (birden fazla iş parçacığı paralel olarak çalışır). Rx kütüphanesi, bu soruna basit ve zarif bir çözüm sunar.</p>
+<p>Uzun süren işlemleri simüle etmek için, örnekteki hizmet, grafik arayüzün davranışını görebilmemiz amacıyla belirli bir bekleme süresinden sonra rastgele sayılarını verir.</p>
+<p><span id="refheading104082374082361" name="refheading104082374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="22-lexecutable">2.2. <span style="color: #4f81bd">L&#x27;exécutable</span></h2>
+<p>Örnek uygulamanın yürütülebilir dosyası, örnekler klasöründeki [dvp/executables] klasöründe bulunur:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000083000000675286CE78.png" width="92" height="72" style="display:inline-block; margin:4px;width:2.431cm;height:1.91cm;" class="odt-zoomable" data-zoom-src="images/1000000000000083000000675286CE78.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002250000012749324B0E.png" width="384" height="206" style="display:inline-block; margin:4px;width:10.171cm;height:5.459cm;" class="odt-zoomable" data-zoom-src="images/10000000000002250000012749324B0E.png" /></td></tr></table>
+
+<p>[swing-01] dosyasını çalıştırmak için, çalıştırma işleminin yapıldığı bilgisayarın yapılandırmasına bağlı olarak çeşitli yöntemler mevcuttur. Örneğin, [1-3] adımlarını takip edebilirsiniz. Böylece aşağıdaki grafik kullanıcı arayüzü karşınıza çıkar:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002E6000001E918B6D6A5.png" width="460" height="303" style="display:inline-block; margin:4px;width:12.183cm;height:8.027cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E918B6D6A5.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>Arayüzde iki sekme bulunur: [1-2]; bunlardan biri [Request] rastgele sayı üretme hizmetine yapılan istek için, diğeri ise [Response] alınan sayıların görüntülenmesi içindir;
+  </li>
+  <li>[3] sekmesinde, servise kaç adet istek gönderileceği belirtilir;
+  </li>
+  <li>[4]&#x27;te, istenen sayıların üretileceği aralık [a,b] belirtilir;
+  </li>
+  <li>[5]&#x27;te, hizmet tarafından döndürülecek değer sayısı, kullanıcı tarafından belirlenen [minCount, maxCount] aralığı içindeki rastgele bir sayı olacaktır;
+  </li>
+  <li>[6]&#x27;te, yanıtını göndermeden önce, hizmet, <i>delay </i>milisaniye bekleyecektir; burada <i>delay, </i>kullanıcı tarafından belirlenen [minDelay, maxDelay] aralığında rastgele bir sayıdır;
+  </li>
+  <li>varsayılan olarak, [swing] katmanı hizmetin senkron arayüzüne yönelir. Asenkron katmana yönelmek için kullanıcı [7] seçeneğini işaretleyecektir. Bu durumda, oluşturma hizmeti grafik arayüzün <i>olay </i><i>döngüsünden</i> ayrı iş parçacıklarında çalışacaktır. Rx kütüphanesi, bu iş parçacıklarını oluşturmak için çeşitli stratejilere sahiptir. Kullanıcı, [8] seçeneğinden istediği stratejiyi seçebilir;
+  </li>
+  <li>sayıların oluşturulması [9] düğmesi ile gerçekleştirilir;
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002E6000001E9A5AA9CE8.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9A5AA9CE8.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>[10] ile sonuçların görüntülenmesi sağlanır. Bu sonuçların yapısını açıklayacağız;
+  </li>
+  <li>[11]&#x27;te, elde edilen sonuçların sayısı;
+  </li>
+  <li>[12]&#x27;te, milisaniye cinsinden yürütme süresi;
+  </li>
+  <li>[13]&#x27;te, kullanıcı yürütmeyi iptal etme seçeneğine sahiptir;
+  </li>
+</ul>
+
+<p>Her sonuç şu biçimdedir:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>{&quot;idClient&quot;:0,&quot;serviceResponse&quot;:{&quot;delay&quot;:412,&quot;aleas&quot;:[146,115,128,174,159,112,162,127],&quot;executedOn&quot;:&quot;RxComputationThreadPool-6&quot;},&quot;observedOn&quot;:&quot;AWT-EventQueue-0&quot;,&quot;requestAt&quot;:&quot;02:42:47:708&quot;,&quot;responseAt&quot;:&quot;02:42:52:931&quot;}
+</code></pre></div>
+<ul>
+  <li>[idClient]: isteğin numarası. Oluşturma hizmetine birden fazla istek gönderildiğini hatırlatmak isteriz;
+  </li>
+  <li>[delay]: hizmetin sonucunu göndermeden önce beklediği süre (milisaniye cinsinden);
+  </li>
+  <li>[aleas]: hizmet tarafından döndürülen rastgele sayılar;
+  </li>
+  <li>[executedOn]: hizmetin çalıştığı iş parçacığının adı;
+  </li>
+  <li>[observedOn]: Sonucu görüntüleyen iş parçacığının adı. Bir Swing arayüzünde bu, yalnızca <i>olay döngüsünün</i> iş parçacığı olabilir; buradaki ad [AWT-EventQueue-0]&#x27;tir;
+  </li>
+  <li>[requestAt]: [heures:minutes:secondes:millisecondes] biçiminde isteğin saati;
+  </li>
+  <li>[responseAt]: sonuçların alındığı saat, aynı biçimde;
+  </li>
+</ul>
+
+<p>Şimdi, örneği anlamak için yararlı olan kod bölümlerini sunacağız.</p>
+<p><span id="refheading31250117925167" name="refheading31250117925167" class="odt-bookmark-anchor"></span></p>
+<h2 id="23-senkron-arayuz">2.3. <span style="color: #4f81bd">Senkron arayüz</span></h2>
+<p><img src="images/10000000000003680000015623D3D1A0.png" width="436" height="171" style="width:11.531cm;height:4.521cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
+<p>[1] hizmet katmanı aşağıdaki arayüzü sunar:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">interface</span><span style="color:#000000"> IService {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// [a,b]&#x27;te rastgele sayılar</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// n aralığında n rastgele sayı üretilir [minCount, maxCount]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// sayılar, delay milisaniye bekleme süresinden sonra üretilir,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// burada [delay], [minDelay, maxDelay] aralığında bir rastgele sayıdır</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> ServiceResponse getAleas(</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>[ServiceResponse] yanıtı şöyledir:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> ServiceResponse {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// hizmetin bekleme süresi</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#0000c0">delay</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// rastgele sayılar</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> List&lt;Integer&gt; </span><span style="color:#0000c0">aleas</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// çalıştırma iş parçacığı</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String </span><span style="color:#0000c0">executedOn</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// oluşturucular</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> ServiceResponse(</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">delay</span><span style="color:#000000">, List&lt;Integer&gt; </span><span style="color:#6a3e3e">aleas</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000c0">executedOn</span><span style="color:#000000"> = Thread.</span><span style="font-style:italic;color:#000000">currentThread</span><span style="color:#000000">().getName();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">delay</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">delay</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">aleas</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">aleas</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// alıcı ve ayarlayıcılar</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>Yanıt üç öğeden oluşur:</p>
+<ul>
+  <li>6. satır: üretilen rastgele sayılar;
+  </li>
+  <li>4. satır: hizmetin sonucunu vermeden önce beklediği süre;
+  </li>
+  <li>8. satır: hizmetin yürütme iş parçacığı;
+  </li>
+</ul>
+
+<p><span id="refheading36591510222748" name="refheading36591510222748" class="odt-bookmark-anchor"></span></p>
+<h2 id="24-senkron-cagr">2.4. <span style="color: #4f81bd">Senkron çağrı</span></h2>
+<p><img src="images/10000000000003680000015623D3D1A0.png" width="436" height="171" style="width:11.531cm;height:4.521cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
+<p>Şimdi, [swing] katmanının [1] hizmetine yaptığı [4] senkron çağrısını ayrıntılı olarak inceleyeceğiz:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doGenerateWithService() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// bekleme başlangıcı</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    beginWaiting();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">try</span><span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> = 0; </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> &lt; </span><span style="color:#0000c0">nbRequests</span><span style="color:#000000">; </span><span style="color:#6a3e3e">i</span><span style="color:#000000">++) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> UiResponse();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setIdClient(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setServiceResponse(</span><span style="color:#0000c0">service</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setResponseAt();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000c0">model</span><span style="color:#000000">.add(0, </span><span style="color:#0000c0">jsonMapper</span><span style="color:#000000">.writeValueAsString(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000c0">jLabelNbReponses</span><span style="color:#000000">.setText(String.</span><span style="font-style:italic;color:#000000">valueOf</span><span style="color:#000000">(Integer.</span><span style="font-style:italic;color:#000000">parseInt</span><span style="color:#000000">(</span><span style="color:#0000c0">jLabelNbReponses</span><span style="color:#000000">.getText()) + 1));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    } </span><span style="font-weight:bold;color:#7f0055">catch</span><span style="color:#000000"> (JsonProcessingException | RuntimeException </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">e</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// bekleme sonu</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    endWaiting();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>5-12. satırlar: kullanıcı tarafından talep edilen [nbRequests] isteklerinin yürütme döngüsü;
+  </li>
+  <li>8. satır: [service],<a href="#refheading31250117925167"><u><span style="color: #0563c1"> 2.3</span></u></a>. paragrafta tanıtılan senkron [IService] arayüzünün uygulamasıdır;
+  </li>
+  <li>10. satır: [model], [Response] sekmesindeki JList bileşeni tarafından görüntülenen şablondur. Bu şablonun öğeleri, aşağıdaki [UiResponse] türündeki öğelerin jSON dizeleridir:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> UiResponse {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// müşteri kimliği</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#0000c0">idClient</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// hizmet yanıtı</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> ServiceResponse </span><span style="color:#0000c0">serviceResponse</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// gözlem iş parçacığının adı</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String </span><span style="color:#0000c0">observedOn</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// istek saati</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String </span><span style="color:#0000c0">requestAt</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// yanıt saati</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String </span><span style="color:#0000c0">responseAt</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// yapıcılar</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> UiResponse() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000c0">observedOn</span><span style="color:#000000"> = Thread.</span><span style="font-style:italic;color:#000000">currentThread</span><span style="color:#000000">().getName();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000c0">requestAt</span><span style="color:#000000"> = getTimeStamp();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// özel yöntemler</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String getTimeStamp() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> SimpleDateFormat(</span><span style="color:#2a00ff">&quot;hh:mm:ss:SSS&quot;</span><span style="color:#000000">).format(Calendar.</span><span style="font-style:italic;color:#000000">getInstance</span><span style="color:#000000">().getTime());</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// getter ve setter&#x27;lar</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>6. satır: sayı üretme hizmetinin yanıtı;
+  </li>
+  <li>4. satır: yanıtlanan isteğin numarası;
+  </li>
+  <li>8. satır: bu yanıtın görüntüleme iş parçacığı. Daha önce de belirtildiği gibi, bu her zaman <i>olay döngüsünün</i> iş parçacığı olacaktır;
+  </li>
+  <li>10. ve 12. satırlar: isteğin ve yanıtın zamanı;
+  </li>
+</ul>
+
+<p><span id="refheading104084374082361" name="refheading104084374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="25-senkron-cagrlarn-test-edilmesi">2.5. <span style="color: #4f81bd">Senkron çağrıların test edilmesi</span></h2>
+<p>Aşağıdaki yapılandırmayı çalıştırıyoruz:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002E6000001E9C98F6240.png" width="479" height="315" style="display:inline-block; margin:4px;width:12.668cm;height:8.347cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9C98F6240.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>[Response] sekmesinde şu sonuçları elde ediyoruz:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002E6000001E90557285B.png" width="479" height="315" style="display:inline-block; margin:4px;width:12.668cm;height:8.347cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E90557285B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>[1-2]&#x27;te, talep edildiği gibi 10 yanıt aldık. Bu yanıtlar, geldikleri sıraya göre ilk sıraya yerleştirildi. Bunların istek sırasına göre alındığı görülüyor;
+  </li>
+  <li>hepsi [AWT-EventQueue-0] <i>olay döngüsü</i> iş parçacığında yürütülmüş ve görüntülenmiştir. Dolayısıyla istekler bu iş parçacığında birbiri ardına yürütülmüştür. Eşzamanlı istek olmamıştır;
+  </li>
+  <li>burada görünmeyen şey, yürütme sırasında <b>grafik arayüzün donmuş olmasıdır. </b>Örneğin, gelen yanıtları görmek için [Response] sekmesine erişmek ya da [Annuler] düğmesiyle yürütmeyi durdurmak mümkün değildir. Bu düğme [Request] sekmesinde olsaydı bile kullanılamazdı. Zira bu durumda iki olay söz konusu olurdu:
+    <ul>
+      <li>[Générer] düğmesine tıklama;
+      </li>
+      <li>[Annuler] düğmesine tıklama;
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>[Annuler] düğmesine yapılan tıklama, ancak [Générer] düğmesine tıklanmasıyla başlatılan işlemin tamamlanmasından sonra işlenir. Az önce gördüğümüz gibi, bu işlem yürütme süresi boyunca <em>olay döngüsünün</em> iş parçacığını meşgul ederek [Annuler] düğmesine yapılan tıklamanın işlenmesini engelliyordu. Bu, Rx&#x27;in belirgin bir iyileştirme sağlayabileceği tipik durumlardan biridir;</p>
+<p><span id="refheading104086374082361" name="refheading104086374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="26-asenkron-arayuz-ve-uygulamas">2.6. <span style="color: #4f81bd">Asenkron arayüz ve uygulaması</span></h2>
+<p>Şimdi [2] katmanının arayüzüne ve Rx ile gerçekleştirilmesine odaklanacağız. Bu, ilk bakışta anlaşılabilir olmayabilir. Amacımız, bu uygulamanın kodunun basitliğini vurgulamak.</p>
+<p>Asenkron arayüz şu şekildedir:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-csharp">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">interface</span><span style="color:#000000"> IRxService {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// [a,b]&#x27;teki rastgele sayılar</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// n aralığında n rastgele sayı üretilir [minCount, maxCount]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// sayılar, milisaniye gecikme süresinden sonra üretilir,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// burada [delay], [minDelay, maxDelay] aralığında bir rastgele sayıdır</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> Observable&lt;UiResponse&gt; getAleas(</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">, UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p><a href="#refheading31250117925167"><u><span style="color: #0563c1">2.3</span></u></a>. paragrafta sunulan senkron arayüzle arasındaki farklar şunlardır:</p>
+<ul>
+  <li><a href="#refheading31250117925167"><u><span style="color: #0563c1">2.3.</span></u></a> paragrafta sunulan [UiResponse] sınıfı artık [getAleas] yönteminin parametreleri arasında yer almaktadır (6. satır). Bunun nedeni, isteklerin artık paralel olarak yürütülmesi ve hizmetin sonucunu döndürmeden önce rastgele bir süre beklemesi nedeniyle, yanıtların bize istek sırasına göre gelmeyecek olmasıdır. Bu nedenle, diğer bilgilerin yanı sıra istek numarasını da içeren [UiResponse] nesnesini aktarıyoruz:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// müşteri kimliği (istek)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#0000c0">idClient</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// hizmet yanıtı</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> ServiceResponse </span><span style="color:#0000c0">serviceResponse</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// gözlem iş parçacığının adı</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String </span><span style="color:#0000c0">observedOn</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// istek saati</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String </span><span style="color:#0000c0">requestAt</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// yanıt saati</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> String </span><span style="color:#0000c0">responseAt</span><span style="color:#000000">;</span></span></span>
+</code></pre></div>
+
+<ul>
+  <li>Asenkron hizmetin yanıt türü [Observable&lt;UiResponse&gt;] türüdür. [Observable&lt;&gt;] türü, Rx kütüphanesi tarafından sağlanır. [Observable&lt;UiResponse&gt;] türündeki sonuç, [getAleas] yönteminin [UiResponse] türünde bir değer akışı sağladığını ve bu değerlerin gözlemcisine tek tek <b>aktarıldığını</b> gösterir;
+  </li>
+</ul>
+
+<p>Şimdi bu arayüzün uygulamasına bir göz atalım:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">class</span><span style="color:#000000"> RxService </span><span style="font-weight:bold;color:#7f0055">implements</span><span style="color:#000000"> IRxService {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// hizmet</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> IService </span><span style="color:#0000c0">service</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#000000">// üretici</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> RxService(IService </span><span style="color:#6a3e3e">service</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">.</span><span style="color:#0000c0">service</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">service</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> Observable&lt;UiResponse&gt; getAleas(</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">, UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> Observable.</span><span style="font-style:italic;color:#000000">create</span><span style="color:#000000">(</span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000"> -&gt; {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">try</span><span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setServiceResponse(</span><span style="color:#0000c0">service</span><span style="color:#000000">.getAleas(</span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onNext(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">catch</span><span style="color:#000000"> (Exception </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onError(</span><span style="color:#6a3e3e">e</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">finally</span><span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onCompleted();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    });</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>7-9. satırlar: Oluşturucuya senkron [IService] arayüzüne bir referans verilir. Rastgele sayıların üretilmesi işini bu arayüz üstlenecektir;
+  </li>
+  <li>[getAleas] yöntemi tarafından döndürülen gözlemlenebilir, [Observable.create] statik yöntemi ile oluşturulur. <b>Senkron</b> bir uygulamadan <b>asenkron</b> bir uygulama oluşturmayı sağlayan bu yöntemdir;
+  </li>
+  <li>13. satır: [Observable.create] statik yönteminin parametresi, burada bir [Subscriber] türünü parametre olarak alan bir lambda işlevidir; bu da yine bir Rx türüdür. Bir [Subscriber], gözlemlenebilirlerin akışına, yani asenkron olarak iletilen verilerin akışına abone olan bir nesnedir. Burada bu abonenin üç yöntemi kullanılmaktadır:
+    <ul>
+      <li>[Subscriber.onNext], ona bir veri iletmek için (16. satır);
+      </li>
+      <li>[Subscriber.onError], aboneye bir istisna iletmek için (18. satır);
+      </li>
+      <li>[Subscriber.onCompleted], aboneye veri akışının sona erdiğini bildirmek için (satır 20);
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>Aynı gözlemlenebilir nesneye birden fazla abone olabilir. Burada, 15-16. satırlarda üretilen tek bir veriye abone olan tek bir abone olacaktır. Veri, hizmetin senkron uygulaması tarafından üretilir (15. satır) ve aboneye iletilir (16. satır).</p>
+<p>Tüm bunlar muhtemelen hâlâ belirsiz olsa da, hizmetin bu asenkron uygulamasının olağanüstü özlü yapısı dikkat çekicidir.</p>
+<p><span id="refheading36611510222748" name="refheading36611510222748" class="odt-bookmark-anchor"></span></p>
+<h2 id="27-asenkron-cagr">2.7. <span style="color: #4f81bd">Asenkron çağrı</span></h2>
+<p><img src="images/10000000000003680000015623D3D1A0.png" width="436" height="171" style="width:11.531cm;height:4.521cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
+<p>Şimdi, [swing] katmanının [2] hizmetine yaptığı senkron çağrı [5]&#x27;i ayrıntılı olarak inceleyeceğiz:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doGenerateWithRxService() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// bekleme başlangıcı</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        beginWaiting();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// rastgele sayılar isteniyor</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        Observable&lt;UiResponse&gt; </span><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = Observable.</span><span style="font-style:italic;color:#000000">empty</span><span style="color:#000000">();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> = 0; </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> &lt; </span><span style="color:#0000c0">nbRequests</span><span style="color:#000000">; </span><span style="color:#6a3e3e">i</span><span style="color:#000000">++) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> UiResponse();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setIdClient(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// zamanlayıcı</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">schedulerIndex</span><span style="color:#000000"> = </span><span style="color:#0000c0">jComboBoxSchedulers</span><span style="color:#000000">.getSelectedIndex();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">switch</span><span style="color:#000000"> (</span><span style="color:#6a3e3e">schedulerIndex</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">case</span><span style="color:#000000"> 0:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">).subscribeOn(Schedulers.</span><span style="font-style:italic;color:#000000">io</span><span style="color:#000000">()));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">break</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+</code></pre></div>
+
+<ul>
+  <li>6-10. satırlar: kullanıcı tarafından talep edilen [nbRequests] isteklerinin yürütülmesi;
+  </li>
+  <li>7-8. satırlar: Asenkron hizmetin [getAleas] yönteminin (13. satır) ihtiyaç duyduğu [UiResponse] nesnesinin hazırlanması. Bu işlem esas olarak isteğin [idClient] numarasının kaydedilmesinden ibarettir;
+  </li>
+  <li>13. satır: Asenkron hizmetin [getAleas] yöntemi çağrılır. Bu yöntem, bir [Observable&lt;UiResponse&gt;] nesnesi döndürür. Bu çağrı, senkron hizmeti <b>henüz çağırmaz</b>. Asenkron [getAleas] koduna geri dönelim:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> Observable&lt;UiResponse&gt; getAleas(</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">, UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> Observable.</span><span style="font-style:italic;color:#000000">create</span><span style="color:#000000">(</span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000"> -&gt; {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">try</span><span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setServiceResponse(</span><span style="color:#0000c0">service</span><span style="color:#000000">.getAleas(</span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onNext(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">catch</span><span style="color:#000000"> (Exception </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onError(</span><span style="color:#6a3e3e">e</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">finally</span><span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onCompleted();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    });</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>Senkron hizmeti çağıracak olan 4-11. satırlardaki kod, ancak bir abone kaydolduğunda yürütülür. Abone olmadığı sürece bu kod yürütülmez.</p>
+<p>[doGenerateWithRxService] yöntemindeki koda geri dönelim:</p>
+<ul>
+  <li>5. satır: boş bir gözlemlenebilir nesne oluşturulur (hiçbir şey gözlemlenmez);
+  </li>
+  <li>13. satır: Akışı, [nbRequests] istekleriyle ilişkili [nbRequests] asenkron akışlarının birleştirilmesi olacak bir gözlemlenebilir oluşturulur. Bu, iki asenkron akışı birleştirmeye olanak tanıyan [Observable.mergeWith] yöntemi ile elde edilir. Rx terminolojisinde, [mergeWith] bir akış <b>operatörü</b> olarak adlandırılır. Bu operatörlerin özelliği, işlemin sonucunun çoğu zaman yine bir [Observable] olmasıdır. Sonuç olarak, 17. satırdan sonra, [observables] değişkeni, asenkron hizmet tarafından verilen [nbRequests] asenkron yanıtlarından oluşan tek bir akışı ifade eder;
+  </li>
+  <li>13. satır: birleştirme işlemi şu şekilde yazılabilirdi:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">));</span></span></span>
+</code></pre></div>
+
+<p>ancak biz şöyle yazdık:</p>
+<div class="odt-code-rich" data-linenums="false" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">).subscribeOn(Schedulers.</span><span style="font-style:italic;color:#000000">io</span><span style="color:#000000">()));</span></span></span>
+</code></pre></div>
+
+<p>Burada, [subscribeOn] operatörünü [rxService.getAleas] gözlemlenebilir üzerinde kullandık. Sıkça olduğu gibi, sonuç yine bir gözlemlenebilir. [subscribeOn] operatörü, gözlemlenebilirin bir [Scheduler] tarafından sağlanan bir iş parçacığında yürütülmesi gerektiğini belirtmeye olanak tanır. Farklı durumlara uygun çeşitli [Scheduler] seçenekleri mevcuttur. Grafik arayüzde, bunların etkilerini görmek için birkaçını önerdik:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/1000000000000100000000976D8F4B0B.png" width="179" height="106" style="display:inline-block; margin:4px;width:4.74cm;height:2.799cm;" class="odt-zoomable" data-zoom-src="images/1000000000000100000000976D8F4B0B.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Bu, aşağıdaki kodu verir:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doGenerateWithRxService() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// bekleme başlangıcı</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        beginWaiting();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// rastgele sayılar isteniyor</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        Observable&lt;UiResponse&gt; </span><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = Observable.</span><span style="font-style:italic;color:#000000">empty</span><span style="color:#000000">();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> = 0; </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> &lt; </span><span style="color:#0000c0">nbRequests</span><span style="color:#000000">; </span><span style="color:#6a3e3e">i</span><span style="color:#000000">++) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> UiResponse();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setIdClient(</span><span style="color:#6a3e3e">i</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000">// zamanlayıcı</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">schedulerIndex</span><span style="color:#000000"> = </span><span style="color:#0000c0">jComboBoxSchedulers</span><span style="color:#000000">.getSelectedIndex();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">switch</span><span style="color:#000000"> (</span><span style="color:#6a3e3e">schedulerIndex</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">case</span><span style="color:#000000"> 0:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">).subscribeOn(Schedulers.</span><span style="font-style:italic;color:#000000">io</span><span style="color:#000000">()));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">break</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">case</span><span style="color:#000000"> 1:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">).subscribeOn(Schedulers.</span><span style="font-style:italic;color:#000000">computation</span><span style="color:#000000">()));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">break</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">case</span><span style="color:#000000"> 2:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">).subscribeOn(Schedulers.</span><span style="font-style:italic;color:#000000">newThread</span><span style="color:#000000">()));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">break</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">case</span><span style="color:#000000"> 3:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">).subscribeOn(Schedulers.</span><span style="font-style:italic;color:#000000">trampoline</span><span style="color:#000000">()));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">break</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="font-weight:bold;color:#7f0055">case</span><span style="color:#000000"> 4:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.mergeWith(</span><span style="color:#0000c0">rxService</span><span style="color:#000000">.getAleas(</span><span style="color:#0000c0">a</span><span style="color:#000000">, </span><span style="color:#0000c0">b</span><span style="color:#000000">, </span><span style="color:#0000c0">minCount</span><span style="color:#000000">, </span><span style="color:#0000c0">maxCount</span><span style="color:#000000">, </span><span style="color:#0000c0">minDelay</span><span style="color:#000000">, </span><span style="color:#0000c0">maxDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">).subscribeOn(Schedulers.</span><span style="font-style:italic;color:#000000">immediate</span><span style="color:#000000">()));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">                </span><span style="font-weight:bold;color:#7f0055">break</span><span style="color:#000000">;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>12-14. satırlardaki koda geri dönelim. [Schedulers.io()] zamanlayıcısı, her bir gözlemlenebilir nesneye yeni bir iş parçacığı atar. Kodu takip edersek:</p>
+<ul>
+  <li>5. satır: boş bir gözlemlenebilir var;
+  </li>
+  <li>13. satır, 1. yineleme: <i>observables</i>, [observable0/thread0] listesidir (<i>observable0</i> gözlemlenebiliri, <i>thread0</i> iş parçacığı üzerinde yürütülmüştür);
+  </li>
+  <li>13. satır, 2. yineleme: <i>observables, </i>[observable0/thread0, observable1/thread1] listesidir;
+  </li>
+  <li>vb...
+  </li>
+</ul>
+
+<p>Sonuç olarak, 28. satırdan sonra, <strong>farklı</strong> [nbRequests] <strong>iş parçacıklarında</strong> çalışan [nbRequests] gözlemlenebilirlerinin birleştirilmesinden elde edilen bir gözlemlenebilir elde ederiz. Testlerde göreceğimiz gibi, tüm zamanlayıcılar bu şekilde çalışmaz.</p>
+<p>Asenkron hizmet çağrı kodunu incelemeye devam edelim:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">private</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doGenerateWithRxService() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// bekleme başlangıcı</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        beginWaiting();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// rastgele sayılar isteniyor</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        Observable&lt;UiResponse&gt; </span><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = Observable.</span><span style="font-style:italic;color:#000000">empty</span><span style="color:#000000">();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">for</span><span style="color:#000000"> (</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> = 0; </span><span style="color:#6a3e3e">i</span><span style="color:#000000"> &lt; </span><span style="color:#0000c0">nbRequests</span><span style="color:#000000">; </span><span style="color:#6a3e3e">i</span><span style="color:#000000">++) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        ...</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// gözlemci</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">observables</span><span style="color:#000000"> = </span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.observeOn(SwingScheduler.</span><span style="font-style:italic;color:#000000">getInstance</span><span style="color:#000000">());</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// bu gözlemlenebilirler çalıştırılıyor</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000c0">subscriptions</span><span style="color:#000000">.add(</span><span style="color:#6a3e3e">observables</span><span style="color:#000000">.subscribe(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000"> -&gt; {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            updateUi(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        } , </span><span style="color:#6a3e3e">th</span><span style="color:#000000"> -&gt; {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            System.</span><span style="font-weight:bold;font-style:italic;color:#0000c0">out</span><span style="color:#000000">.println(</span><span style="color:#6a3e3e">th</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            doCancel();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        } , </span><span style="font-weight:bold;color:#7f0055">this</span><span style="color:#000000">::doCancel));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    }</span></span>
+</code></pre></div>
+
+<ul>
+  <li>10. satıra geldiğimizde, tek bir gözlemlenebilir nesne olduğunu gördük; bu, kullanıcının seçtiği zamanlayıcıya bağlı olarak farklı [nbRequests] iş parçacıklarında çalışabilen veya çalışamayan [nbRequests] gözlemlenebilir nesnelerinin birleşimidir;
+  </li>
+  <li>10. satır: [observeOn] operatörü, gözlemlenebilir nesneden gelen verilerin hangi iş parçacığında alınacağını belirtmeye olanak tanır; burada [nbRequests] türündeki nesneler söz konusudur. Bir Swing arayüzünde başka seçenek yoktur. Arayüzün tüm güncellemeleri, <i>olay döngüsünün</i> iş parçacığında yapılmalıdır. Burada, gözlemlenebilir nesnenin verileri bir Swing bileşeni olan JList içinde görüntülenecektir. [SwingScheduler.getInstance()] iş parçacığı, <i>olay döngüsünün</i> iş parçacığını temsil eder. [SwingScheduler] sınıfı, RxJava kütüphanesinden değil, RxSwing türev kütüphanesinden gelir;
+  </li>
+  <li>12. satıra gelindiğinde, 10. satırdaki gözlemlenebilirin henüz bir abonesi olmadığı için senkron hizmet hala çağrılmamıştır. 12-17. satırlar, [subscribe] operatörü sayesinde ona bir abone atar. Bu operatörün parametreleri burada üç lambda fonksiyonudur:
+    <ul>
+      <li>ilki olan [uiResponse -&gt; {updateUi(uiResponse);}], gözlemlenebilir tarafından üretilen [UiResponse] nesnelerinden birini parametre olarak kabul eder. Burada bu türden [nbRequests] nesnelerine sahip olacağımızı hatırlayalım. İlgili yöntem, burada <i>updateUi</i>, bu sonucu kullanmalıdır;
+      </li>
+      <li>İkinci [th -&gt; {System.out.println(th);doCancel();}], parametre olarak bir [Throwable] türünü kabul eder; bu durumda, gözlemlenebilirin yürütülmesi sırasında meydana gelen bir istisna söz konusudur. İlgili yöntem bu bilgiyi kullanmalıdır. Burada, bu bilgi konsola yazdırılır (15. satır) ve yürütme iptal edilir; bu da grafik arayüzün bazı öğelerinin güncellenmesine yol açar;
+      </li>
+      <li>Üçüncü [this::doCancel], gözlemlenebilirin iletilecek verisi kalmadığını bildirdiğinde çağrılır. Burada gözlemlenebilir, [nbRequests] gözlemlenebilirlerinin birleşimidir. Sonuç gözlemlenebilir, onu oluşturan tüm gözlemlenebilirler kendi işlerini tamamladıklarını bildirdiklerinde, işinin bittiğini gösterecektir. Dolayısıyla bu üçüncü lambda fonksiyonu yürütüldüğünde, tüm veriler alınmış demektir. Yerel [doCancel] yöntemi, yürütmenin tamamlandığını yansıtmak üzere grafik arayüzü günceller;
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>[subscriptions] değişkeni şu şekilde tanımlanmıştır:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">// gözlemlenebilir değişkenlere abonelikler</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold;color:#7f0055">protected</span><span style="color:#000000"> List&lt;Subscription&gt; </span><span style="color:#0000c0">subscriptions</span><span style="color:#000000"> = </span><span style="font-weight:bold;color:#7f0055">new</span><span style="color:#000000"> ArrayList&lt;Subscription&gt;();</span></span></span>
+</code></pre></div>
+
+<p>[Subscription] türü bir aboneliği temsil eder, yani bir abone ([Subscriber]) ile abonenin izlediği nesne ([Observable]) arasındaki bağlantıyı ifade eder. Burada bir abonelik listesi kullandık, ancak bu örnekte sadece bir tane var. Gözlemlenebilirin iletilecek verisi kalmadığını bildirdiğinde yürütülen yerel yöntem [doCancel] şu şekildedir:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-sql">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#646464">@Override</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">protected</span><span style="color:#000000"> </span><span style="font-weight:bold;color:#7f0055">void</span><span style="color:#000000"> doCancel() {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// bekleme sonu</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        endWaiting();</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000">// abonelikler söz konusu olduğunda</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="font-weight:bold;color:#7f0055">if</span><span style="color:#000000"> (</span><span style="color:#0000c0">jCheckBoxRxSwing</span><span style="color:#000000">.isSelected() &amp;&amp; </span><span style="color:#0000c0">subscriptions</span><span style="color:#000000"> != </span><span style="font-weight:bold;color:#7f0055">null</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000c0">subscriptions</span><span style="color:#000000">.forEach(Subscription::unsubscribe);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<ul>
+  <li>7. satır, gözlemlenebilirin tüm abonelerini iptal eder;
+  </li>
+</ul>
+
+<p>Bu özet açıklamadan aşağıdaki kilit noktalar çıkarılabilir:</p>
+<ul>
+  <li>[Observable] türü, abonelere veya gözlemcilere tek tek gönderilen değerlerden oluşan bir akışı ifade eder;
+  </li>
+  <li>[Subscriber] türü, [Observable] türündeki bir aboneyi ifade eder;
+  </li>
+  <li>[Subscription] türü, bir aboneliği, yani bir [Subscriber] ile bir [Observable] arasındaki bağı ifade eder;
+  </li>
+  <li>[Observable] türü, çoğu gözlemlenebilirler üreten [mergeWith, empty, subscribeOn, observeOn, ...] operatörlerini kabul eder. Bu operatörler, gözlemlenebilirin <b>yürütülmesinden önce onu yapılandırmak</b> için kullanılır: 
+    <ul>
+      <li>ne gözlemlenmek istendiği;
+      </li>
+      <li>gözlemlenebilirin üzerinde çalışacağı iş parçacığı;
+      </li>
+      <li>abonenin gözlemlenebilir nesneden verileri aldığı iş parçacığı;
+      </li>
+    </ul>
+  </li>
+  <li>İki tür gözlemlenebilir vardır: [froid / cold] ve [chaud / hot]. <b>Soğuk</b> bir gözlemlenebilir, her yeni abone geldiğinde tamamen yürütülür. Her yürütme aynı verileri üretirse, her yeni abone bir öncekiyle aynı verileri alır. <b>Sıcak</b> bir gözlemlenebilir genellikle sürekli olarak veri üretir. Bir abone abone olduğunda, abonelik saatinden itibaren yayınlanan verileri alır. Daha önce yayınlanmış olabilecek verileri almaz. Örneğimizde gözlemlenebilir <b>soğuktur</b>: her yeni abone geldiğinde tamamen yeniden yürütülür. Örneğimizde gerçekte ne yürütülüyor? Bunu öğrenmek için gözlemlenen gözlemlenebilirin tanımına geri dönmeliyiz:
+  </li>
+</ul>
+
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-javascript">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="color:#646464">@Override</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">  </span><span style="font-weight:bold;color:#7f0055">public</span><span style="color:#000000"> Observable&lt;UiResponse&gt; getAleas(</span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="font-weight:bold;color:#7f0055">int</span><span style="color:#000000"> </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">, UiResponse </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="font-weight:bold;color:#7f0055">return</span><span style="color:#000000"> Observable.</span><span style="font-style:italic;color:#000000">create</span><span style="color:#000000">(</span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000"> -&gt; {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      </span><span style="font-weight:bold;color:#7f0055">try</span><span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">.setServiceResponse(</span><span style="color:#0000c0">service</span><span style="color:#000000">.getAleas(</span><span style="color:#6a3e3e">a</span><span style="color:#000000">, </span><span style="color:#6a3e3e">b</span><span style="color:#000000">, </span><span style="color:#6a3e3e">minCount</span><span style="color:#000000">, </span><span style="color:#6a3e3e">maxCount</span><span style="color:#000000">, </span><span style="color:#6a3e3e">minDelay</span><span style="color:#000000">, </span><span style="color:#6a3e3e">maxDelay</span><span style="color:#000000">));</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onNext(</span><span style="color:#6a3e3e">uiResponse</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">catch</span><span style="color:#000000"> (Exception </span><span style="color:#6a3e3e">e</span><span style="color:#000000">) {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onError(</span><span style="color:#6a3e3e">e</span><span style="color:#000000">);</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">      } </span><span style="font-weight:bold;color:#7f0055">finally</span><span style="color:#000000"> {</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#6a3e3e">subscriber</span><span style="color:#000000">.onCompleted();</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      }</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    });</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>Her yeni abone için, [Observable.create] yönteminin parametresi olan lambda fonksiyonu (3. satır) yeniden çalıştırılır. Dolayısıyla, her yeni [subscriber] abonesi için 4-11. satırlar çalıştırılır;</p>
+<p><span id="refheading194761002124660" name="refheading194761002124660" class="odt-bookmark-anchor"></span></p>
+<h2 id="28-asenkron-cagrlarn-test-edilmesi">2.8. <span style="color: #4f81bd">Asenkron çağrıların test edilmesi</span></h2>
+<p>Öncelikle, önerilen farklı zamanlayıcıların etkisini göstereceğiz. Bunun için aşağıdaki parametreleri kullanıyoruz:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002E6000001E909429A6C.png" width="371" height="245" style="display:inline-block; margin:4px;width:9.811cm;height:6.47cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E909429A6C.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>[1-2]&#x27;e küçük değerler atıyoruz; böylece istekler aynı iş parçacığında yürütülse bile çok uzun süre beklemek zorunda kalmayız.</p>
+<p><span id="refheading375671026374387" name="refheading375671026374387" class="odt-bookmark-anchor"></span></p>
+<h3 id="281-schedulersio-zamanlaycsyla">2.8.1. <span style="color: #4f81bd">[Schedulers.io] zamanlayıcısıyla</span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002E6000001E9324768EB.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9324768EB.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Aşağıdaki hususlara dikkat edilebilir:</p>
+<ul>
+  <li>yanıtlar, isteklerin sırasına göre değil, farklı bir sırayla alınmaktadır (bkz. <i>idClient</i>);
+  </li>
+  <li>her istek farklı bir iş parçacığında gerçekleştirilmiştir;
+  </li>
+  <li>grafik arayüz bu sefer artık sabit değil:
+    <ul>
+      <li>sekmeler arasında geçiş yapılabiliyor;
+      </li>
+      <li>verilerin geldiği görülebilir;
+      </li>
+      <li>yürütme çok hızlı olduğu için [Annuler] düğmesini görmeye vaktimiz olmuyor. Bunu başka bir testte daha ayrıntılı olarak göstereceğiz;
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p><span id="refheading375691026374387" name="refheading375691026374387" class="odt-bookmark-anchor"></span></p>
+<h3 id="282-schedulerscomputation-zamanlaycsyla">2.8.2. <span style="color: #4f81bd">[Schedulers.computation] zamanlayıcısıyla</span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002E6000001E9F9835147.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9F9835147.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Aşağıdaki noktalara dikkat çekilebilir:</p>
+<ul>
+  <li>yanıtlar, isteklerin sırasına göre değil, farklı bir sırayla geliyor (bkz. idClient);
+  </li>
+  <li>istekler 8 iş parçacığında yürütülmüştür;
+  </li>
+  <li>3 numaralı iş parçacığı, 8 ve 0 numaralı istekler için kullanılmıştır;
+  </li>
+  <li>4 numaralı iş parçacığı, 9 ve 1 numaralı istekler için kullanılmıştır;
+  </li>
+  <li>diğer isteklerin her biri farklı bir iş parçacığına atanmıştır;
+  </li>
+</ul>
+
+<p>[Schedulers.computation] zamanlayıcısı, kullanılan makinede bulunan çekirdek sayısı kadar iş parçacığı kullanır. Bu bilgi, [Runtime.getRuntime().availableProcessors()] ifadesi ile elde edilir.</p>
+<p><span id="refheading375711026374387" name="refheading375711026374387" class="odt-bookmark-anchor"></span></p>
+<h3 id="283-schedulersnewthread-zamanlaycsyla">2.8.3. <span style="color: #4f81bd">[Schedulers.newThread] zamanlayıcısıyla</span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002E6000001E9B2CF1823.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9B2CF1823.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>[Schedulers.io] zamanlayıcısına benzer bir çalışma şekli söz konusudur.</p>
+<p><span id="refheading375731026374387" name="refheading375731026374387" class="odt-bookmark-anchor"></span></p>
+<h3 id="284-schedulerstrampoline-schedulersimmediate-zamanlayclaryla">2.8.4. <span style="color: #4f81bd">[Schedulers.trampoline, Schedulers.immediate] zamanlayıcılarıyla</span></h3>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002E6000001E9520BE310.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9520BE310.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Çalışma <strong>senkron</strong> bir yapıdadır. Tüm istekler <em>olay döngüsü</em> iş parçacığı üzerinde yürütülür. Bu sonucu genelleştirmemek gerekir; sadece bu özel örnekte iki zamanlayıcının da senkron bir şekilde çalıştığını belirtmek yeterlidir.</p>
+<p><span id="refheading104088374082361" name="refheading104088374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="29-snr-durumlar">2.9. <span style="color: #4f81bd">Sınır durumlar</span></h2>
+<p>Bu örnekte, asenkron çalışmaya izin veren zamanlayıcılarla çalışacağız. Öncelikle, burada 8 iş parçacığıyla çalışan [Schedulers.computation] zamanlayıcısıyla istek sayısını 100&#x27;e çıkarıyoruz. Şu sonucu elde ediyoruz:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002E6000001E9751443A1.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9751443A1.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<ul>
+  <li>[1]&#x27;te, [Annuler] düğmesi mevcut ve kullanılabilir durumdadır (asenkron çalışma);
+  </li>
+</ul>
+
+<p>Şimdi, yürütmeyi sonuna kadar devam ettirelim:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002E6000001E90BB9CC1A.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E90BB9CC1A.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>[2]&#x27;te, 100 sorgunun yürütülmesinin yaklaşık 4 saniye sürdüğü görülüyor (8 iş parçacığı üzerinde).</p>
+<p>Şimdi, her isteği ayrı bir iş parçacığında çalıştıran [Schedulers.newThread] zamanlayıcısıyla aynı 100 isteği gerçekleştirelim:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002E6000001E9586AD45E.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9586AD45E.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>[1]&#x27;te, 100 isteğin (100 iş parçacığı üzerinde) yürütülmesinin yarım saniye sürdüğü görülüyor. Dolayısıyla bu, [Schedulers.computation] zamanlayıcısına kıyasla belirgin şekilde daha hızlıdır.</p>
+<p>Şimdi, yine aynı koşullarda ve yine [Schedulers.newThread] zamanlayıcısını kullanarak 800 istek yapalım. Şu sonuçları elde ediyoruz:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002E6000001E9B2E24017.png" width="519" height="342" style="display:inline-block; margin:4px;width:13.741cm;height:9.051cm;" class="odt-zoomable" data-zoom-src="images/10000000000002E6000001E9B2E24017.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>800 istek yaklaşık 1 saniye içinde gerçekleştiriliyor.</p>
+<p>Bu sayıyı artırdığımızda (benim makinemde 2500&#x27;ün üzerinde istek - 1,5 saniyede gerçekleştirildi - bu sayı elbette yürütme anındaki çalışma ortamına büyük ölçüde bağlıdır), sonunda şu istisna ile karşılaşırız:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000010800000076BC601725.png" width="185" height="83" style="display:inline-block; margin:4px;width:4.89cm;height:2.191cm;" class="odt-zoomable" data-zoom-src="images/100000000000010800000076BC601725.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;">&nbsp;</td></tr></table>
+
+<p>Yani bir yığın taşması söz konusu. Testler, [Schedulers.newThread] zamanlayıcısının çalışmasının deterministik olmadığını gösteriyor. Yukarıdaki istisna ortaya çıkabilir, yeni denemeler yapılabilir, ardından istisnayaya neden olan yapılandırmaya geri dönüldüğünde istisna bir daha ortaya çıkmayabilir.</p>
+<p><span id="refheading104090374082361" name="refheading104090374082361" class="odt-bookmark-anchor"></span></p>
+<h2 id="210-conclusion">2.10. <span style="color: #4f81bd">Conclusion</span></h2>
+<p>Rx kütüphanesinin kullanımına dair bir örnek gösterdik. Öğrendiklerimizi özetleyelim:</p>
+<p>Şu mimariyle başladık:</p>
+<p><img src="images/10000000000003680000015623D3D1A0.png" width="436" height="171" style="width:11.531cm;height:4.521cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000003680000015623D3D1A0.png" /></p>
+<ul>
+  <li>[4]&#x27;te, [swing] katmanı, [service] katmanına senkron çağrılar yapıyordu;
+  </li>
+  <li>[5] katmanında, [swing] katmanı, [rxService] katmanına asenkron çağrılar yapıyordu; bu katman da [6] katmanını senkron bir şekilde [service] katmanına çağırıyordu;
+  </li>
+</ul>
+
+<p>İlk olarak gördüğümüz şey, Rx kütüphanesinin senkron [service] arayüzünden asenkron [rxService] arayüzünü kolayca oluşturmaya olanak sağladığıydı (bkz. paragraf<a href="#refheading36591510222748"><u><span style="color: #0563c1"> 2.4</span></u></a>). Bu önemli bir ders çünkü bu, senkron bir uygulamayı asenkron bir uygulamaya kolayca dönüştürebileceğimiz anlamına geliyor.</p>
+<p>[swing] katmanında iki ayrı yöntem yazılmıştır:</p>
+<ul>
+  <li>biri, servise senkron çağrılar yapmak için (bkz. paragraf<a href="#refheading36591510222748"><u><span style="color: #0563c1"> 2.4</span></u></a>);
+  </li>
+  <li>diğeri ise hizmete asenkron çağrılar yapmak için (bkz. paragraf<a href="#refheading36611510222748"><u><span style="color: #0563c1"> 2.7</span></u></a>);
+  </li>
+</ul>
+
+<p>Asenkron çağrıların yazımı, senkron çağrılarınkinden açıkça daha karmaşık çıktı. Bununla birlikte, senkronize edilmesi gereken birden fazla iş parçacığıyla eşzamanlı programlama yapmış olanlar, Rx çözümünün yazımının daha basit olduğunu ve zorlu sorunlar olan iş parçacıkları arasındaki senkronizasyon ve iletişim sorunlarının tümünü ortadan kaldırdığını göreceklerdir. Bu yazım sırasında, aşağıdaki önemli noktalara dikkat çektik:</p>
+<ul>
+  <li>[Observable] türü, <b>asenkron</b> olabilen (ancak zorunlu olmayan) ve gözlemlenebilen olay (değer) akışını ifade eder;
+  </li>
+  <li>[Subscriber] türü, bir [Observable] türüne ait bir aboneyi ifade eder;
+  </li>
+  <li>[Subscription] türü, bir aboneliği, yani bir [Subscriber] ile bir [Observable] arasındaki bağı ifade eder;
+  </li>
+  <li>[Observable] türü, çoğu gözlemlenebilirler üreten [mergeWith, empty, subscribeOn, observeOn, ...] operatörlerini kabul eder. Bu operatörler, gözlemlenebilirin <b>yürütülmesinden önce onu yapılandırmak</b> için kullanılır: 
+    <ul>
+      <li>ne gözlemlenmek istendiği;
+      </li>
+      <li>gözlemlenebilirin üzerinde çalışacağı iş parçacığı;
+      </li>
+      <li>abonenin gözlemlenebilir nesneden verileri aldığı iş parçacığı;
+      </li>
+    </ul>
+  </li>
+  <li>İki tür gözlemlenebilir vardır: [froid / cold] ve [chaud / hot]. <b>Soğuk</b> bir gözlemlenebilir, her yeni abone geldiğinde tamamen yürütülür. Her yürütme aynı verileri üretirse, her yeni abone bir öncekiyle aynı verileri alır. <b>Sıcak</b> bir gözlemlenebilir genellikle sürekli olarak veri üretir. Bir abone abone olduğunda, abonelik saatinden itibaren yayınlanan verileri alır. Daha önce yayınlanmış olabilecek verileri almaz. Örneğimizde gözlemlenebilir <b>soğuktur</b>: her yeni abone geldiğinde tamamen yeniden yürütülür.
+  </li>
+</ul>
+
+<p>Rx kütüphanesinin faydalarını gösteren bir örnek inceledikten sonra, şimdi bu kütüphaneyi daha ayrıntılı olarak tanıtacağız.</p>
+<p>Rx kütüphanesi, imza bölümlerinde jenerik parametreler içeren çok sayıda yönteme sahiptir. Bu imzalar hakkında kısa bir özet yapacağız (<a href="jenerik-sinif-ve-yontem-imzalari.html#refheading2073011760159442"><u><span style="color: #0563c1">3.</span></u></a> paragraf). Bu yöntemlerin parametreleri çoğunlukla işlevsel arayüzlerdir (Java 8), yani tek bir yönteme sahip arayüzlerdir. Dolayısıyla, gerçek parametreler bu arayüzlerin örnekleri olmalıdır. Java 8&#x27;den önce, bir arayüzü isimsiz bir sınıfla uygulamak yaygın bir uygulamaydı. Java 8 ile birlikte, arayüz fonksiyonel bir arayüz ise, onu bir lambda fonksiyonuyla uygulamak daha özlü bir yöntemdir. Bu nedenle bunları ele alacağız (<a href="java-8deki-lambda-fonksiyonlari.html#refheading2073031760159442"><u><span style="color: #0563c1">4.</span></u></a> paragraf). Bunu yaptıktan sonra, Java koleksiyonlarını lambda fonksiyonlarıyla işlemek için kullanılan [Stream] sınıfını (<a href="java-8deki-streamt-turu.html#refheading173491349222571"><u><span style="color: #0563c1">5.</span></u></a> paragraf) tanıtacağız. Bu sınıf ilginçtir, çünkü RxJava sınıfındaki [Observable] sınıfı,</p>
+<ul>
+  <li>bazı yöntemleri;
+  </li>
+  <li>aynı gözlemlenebilir nesneyi işlemek için yöntemleri birbirine zincirleme şekli;
+  </li>
+</ul>
+
+<p>Ardından, RxJava kütüphanesine özgü fonksiyonel arayüzleri tanıtacağız (<a href="rxjava-kutuphanesinin-islevsel-arayuzleri.html#refheading2073051760159442"><u><span style="color: #0563c1">6.</span></u></a> paragraf). Daha sonra, Rx [Observable, Subscriber, Subscription, opérateurs] kütüphanesinin temel unsurlarına geçeceğiz (<a href="rxjava-kutuphanesi.html#refheading2073071760159442"><u><span style="color: #0563c1">7.</span></u></a> paragraf). [Observable] sınıfı, kendileri de birkaç kez aşırı yüklenmiş olan onlarca operatöre sahiptir. Bu durum başlangıçta büyük bir karmaşıklığa yol açar; çünkü bu operatörler ve aşırı yüklemeleri bazen sadece bir ayrıntıda farklılık gösterir ve deneyim olmadan hangi operatörün kullanılacağını bilmek zordur. Sadece sınırlı sayıda operatörü ele alacağız ve çoğu zaman bunların aşırı yüklemelerini göz ardı edeceğiz.</p>
+<p>Önceki bölümün tamamı, basit konsol uygulamalarında RxJava kütüphanesi kullanılarak gerçekleştirilecektir. RxJava kütüphanesini öğrendikten sonra, bu kütüphaneyi iki tür grafik uygulamada kullanacağız:</p>
+<ul>
+  <li><a href="swing-ortaminda-rxjava.html#refheading2073091760159442"><u><span style="color: #0563c1">8.</span></u></a> paragrafta, örnek Swing uygulamasına geri dönerek daha ayrıntılı bir şekilde ele alacağız. Bu sırada RxSwing kütüphanesini kullanacağız;
+  </li>
+  <li><a href="rxjava-android-ortaminda.html#refheading2073111760159442"><u><span style="color: #0563c1">9.</span></u></a> paragrafta, RxAndroid kütüphanesini kullanarak bir Android uygulaması oluşturacağız;
+  </li>
+</ul>
+
+<p>Tüm bunlar tamamlandığında, okuyucu kendi başına yoluna devam edebilecek donanıma sahip olacaktır. Rx kütüphanesini sezgisel bir şekilde kullanabilmesi muhtemelen biraz zaman alacaktır. Bu kütüphaneyi özellikle ilgi çekici buldum. Ancak, anlaması zor geldi ve öğrenme süreci uzun sürdü. Umarım bu belge, okuyucu için bu süreci kısaltır. Bana göre bu çabaya değecek.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        <strong>Serge Tahé</strong> tarafından yazılan bu kurs-eğitim kılavuzu, aşağıdaki koşullar altında kamuoyuna sunulmaktadır:
+        <em>Creative Commons Atıf – Ticari Olmayan Kullanım –
+        Aynı Şekilde Paylaş 3.0 Değiştirilemez</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
